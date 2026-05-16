@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slide 08 · Live Demo — GlobalCorp NDA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --teal:#00897B; --teal-soft:#E6F6F4; --teal-mid:#B2DFDB; --teal-dark:#00695C;
+    --blue:#2563EB; --blue-soft:#DBEAFE;
+    --purple:#7C3AED; --purple-soft:#EDE9FE;
+    --amber:#D97706; --amber-soft:#FEF3C7; --amber-dark:#B45309;
+    --green:#16A34A; --green-soft:#DCFCE7;
+    --red:#DC2626; --red-soft:#FEE2E2;
+    --ink:#1A2332; --ink-mid:#374151; --muted:#5B6B82; --gray-3:#8E9CB3;
+    --line:#E1E6EE; --bg-card:#FFFFFF; --bg-cream:#FAFBFD;
+    --sidebar:#1E2A3B; --terminal:#0D1117;
+  }
+
+  body {
+    font-family:'Inter',sans-serif;
+    background:#0F1923;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    min-height:100vh; padding:0;
+    overflow:hidden;
+  }
+
+  .demo-frame {
+    width:1440px; height:860px;
+    position:relative;
+    display:flex; flex-direction:column;
+  }
+
+  /* ── TOP BAR ── */
+  .demo-topbar {
+    height:44px; background:#1A2535;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    display:flex; align-items:center; padding:0 24px; gap:16px;
+    flex-shrink:0;
+  }
+  .demo-dots { display:flex; gap:6px; }
+  .demo-dot { width:12px; height:12px; border-radius:50%; }
+  .dd-r { background:#FF5F57; } .dd-y { background:#FEBC2E; } .dd-g { background:#28C840; }
+  .demo-url {
+    flex:1; text-align:center; font-size:11px; color:rgba(255,255,255,.35);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .demo-badge {
+    font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+    background:var(--teal); color:#fff; border-radius:4px; padding:3px 10px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    height:3px; background:rgba(255,255,255,.08); flex-shrink:0; position:relative;
+  }
+  .progress-fill {
+    height:100%; background:var(--teal);
+    transition:width 0.4s ease;
+    width:0%;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .demo-content {
+    flex:1; display:flex; overflow:hidden; position:relative;
+  }
+
+  /* ── SCENES ── */
+  .scene {
+    position:absolute; inset:0;
+    opacity:0; pointer-events:none;
+    transition:opacity .45s ease;
+    display:flex;
+  }
+  .scene.active { opacity:1; pointer-events:auto; }
+
+  /* ── SHARED CHROME ── */
+  .screen-shell {
+    flex:1; display:flex; flex-direction:column;
+    background:var(--bg-cream);
+  }
+  .titlebar {
+    height:32px; background:#F0F2F5;
+    border-bottom:1px solid var(--line);
+    display:flex; align-items:center; padding:0 12px; gap:7px; flex-shrink:0;
+  }
+  .tb-dot { width:10px; height:10px; border-radius:50%; }
+  .tb-r { background:#FF5F57; } .tb-y { background:#FEBC2E; } .tb-g { background:#28C840; }
+  .tb-title { flex:1; text-align:center; font-size:10px; font-weight:600; color:var(--muted); margin-left:-29px; }
+
+  /* ─────────────────────────────────────────
+     SCENE 1 — Inbox
+  ───────────────────────────────────────── */
+  .inbox-layout { flex:1; display:flex; overflow:hidden; }
+  .inbox-sidebar {
+    width:210px; background:#F8F9FB; border-right:1px solid var(--line);
+    display:flex; flex-direction:column; flex-shrink:0;
+  }
+  .is-header { padding:10px 14px; border-bottom:1px solid var(--line); font-size:11px; font-weight:700; color:var(--ink); }
+  .is-folder {
+    padding:8px 14px; font-size:10.5px; color:var(--muted);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .is-folder.active { background:var(--blue-soft); color:var(--blue); font-weight:600; }
+  .f-count { font-size:9px; font-weight:700; background:var(--blue); color:#fff; border-radius:10px; padding:1px 6px; }
+  .inbox-list { flex:1; overflow:hidden; }
+  .email-row {
+    padding:9px 14px; border-bottom:1px solid #F4F5F7; cursor:pointer;
+    position:relative; opacity:0; transform:translateY(8px);
+    transition:opacity .4s, transform .4s, background .2s;
+  }
+  .email-row.shown { opacity:1; transform:none; }
+  .email-row.selected { background:var(--blue-soft); }
+  .er-from { font-size:10px; font-weight:700; color:var(--ink); display:flex; justify-content:space-between; margin-bottom:2px; }
+  .er-time { font-size:9px; color:var(--gray-3); font-weight:400; }
+  .er-subj { font-size:10px; font-weight:600; color:var(--ink-mid); margin-bottom:1px; }
+  .er-prev { font-size:9.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .unread-dot { position:absolute; left:4px; top:50%; transform:translateY(-50%); width:5px; height:5px; border-radius:50%; background:var(--blue); }
+  .email-detail {
+    flex:1; padding:20px 24px; overflow:hidden;
+    opacity:0; transition:opacity .4s;
+  }
+  .email-detail.visible { opacity:1; }
+  .ed-from { font-size:12px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+  .ed-subject { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:12px; }
+  .ed-meta { font-size:10.5px; color:var(--muted); margin-bottom:16px; }
+  .ed-body { font-size:12.5px; color:var(--ink-mid); line-height:1.7; white-space:pre-line; }
+  .typing::after { content:'|'; animation:blink .7s infinite; color:var(--teal); }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ─────────────────────────────────────────
+     SCENE 2 — SPLIT: email left + terminal right
+  ───────────────────────────────────────── */
+  .s2-shell {
+    flex:1; display:flex; flex-direction:row; overflow:hidden;
+    background:var(--bg-cream);
+  }
+  .s2-split {
+    flex:1; display:flex; overflow:hidden;
+  }
+
+  /* left: frozen email panel */
+  .s2-email-pane {
+    width:420px; flex-shrink:0;
+    display:flex; flex-direction:column;
+    border-right:2px solid var(--line);
+    background:var(--bg-cream);
+  }
+  .s2-email-header {
+    padding:12px 16px; background:#F0F2F5;
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+  }
+  .s2eh-label { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:4px; }
+  .s2eh-from { font-size:12px; font-weight:700; color:var(--ink); }
+  .s2eh-subj { font-size:11px; font-weight:600; color:var(--ink-mid); }
+  .s2eh-meta { font-size:9.5px; color:var(--muted); margin-top:2px; }
+  .s2-email-body {
+    flex:1; padding:16px; font-size:11.5px; color:var(--ink-mid); line-height:1.7;
+    overflow:hidden;
+  }
+  .s2-email-highlight {
+    display:inline; background:var(--amber-soft);
+    color:var(--amber-dark); border-radius:3px; padding:1px 4px;
+    font-weight:600;
+  }
+
+  /* right: dark terminal */
+  .s2-terminal {
+    flex:1; background:var(--terminal);
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .term-topbar {
+    height:30px; background:#161B22;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    display:flex; align-items:center; padding:0 14px; gap:8px;
+    flex-shrink:0;
+  }
+  .term-dot { width:9px; height:9px; border-radius:50%; }
+  .td-r{background:#FF5F57;} .td-y{background:#FEBC2E;} .td-g{background:#28C840;}
+  .term-title { font-size:9.5px; color:rgba(255,255,255,.3); font-family:'JetBrains Mono',monospace; margin-left:4px; }
+
+  .term-body {
+    flex:1; padding:16px 18px; overflow:hidden;
+    display:flex; flex-direction:column; gap:0;
+    min-height:0;
+  }
+
+  /* confidence hero number */
+  .conf-hero {
+    display:flex; align-items:center; gap:10px; margin-bottom:12px;
+    opacity:0; transition:opacity .4s;
+  }
+  .conf-hero.shown { opacity:1; }
+  .conf-hero-label { font-size:10px; font-weight:700; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:.1em; }
+  .conf-hero-number {
+    font-size:48px; font-weight:800; font-family:'Inter',sans-serif;
+    line-height:1; transition:color 1.2s ease;
+  }
+  .conf-green { color:#4ADE80; }
+  .conf-red   { color:#F87171; }
+  .conf-bar-hero {
+    flex:1; height:6px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; align-self:center;
+  }
+  .conf-bar-hero-fill {
+    height:100%; border-radius:3px;
+    transition:width 1.2s ease, background 1.2s ease;
+  }
+
+  /* terminal log lines */
+  .tlog {
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; line-height:1.6;
+    opacity:0; transform:translateY(4px);
+    transition:opacity .3s, transform .3s;
+    white-space:pre;
+  }
+  .tlog.shown { opacity:1; transform:none; }
+  .tl-ts    { color:rgba(255,255,255,.25); }
+  .tl-ok    { color:#4ADE80; }
+  .tl-warn  { color:#FBBF24; }
+  .tl-err   { color:#F87171; }
+  .tl-info  { color:#7DD3FC; }
+  .tl-muted { color:rgba(255,255,255,.4); }
+
+  /* alert banner */
+  .term-alert {
+    margin-top:8px; padding:8px 12px;
+    background:rgba(220,38,38,.15); border:1px solid rgba(220,38,38,.3);
+    border-radius:6px;
+    display:flex; align-items:flex-start; gap:8px;
+    opacity:0; transform:translateY(6px);
+    transition:opacity .4s, transform .4s;
+  }
+  .term-alert.shown { opacity:1; transform:none; }
+  .ta-icon { font-size:14px; line-height:1; flex-shrink:0; }
+  .ta-title { font-size:11px; font-weight:700; color:#F87171; margin-bottom:2px; }
+  .ta-body  { font-size:10px; color:rgba(255,255,255,.5); line-height:1.5; font-family:'JetBrains Mono',monospace; }
+
+  /* ─────────────────────────────────────────
+     SCENE 3 — TRIAGE QUEUE → CLAUSE REVIEW
+  ───────────────────────────────────────── */
+  .s3-layout { flex:1; display:flex; flex-direction:column; overflow:hidden; background:var(--bg-cream); position:relative; }
+
+  /* triage queue */
+  .s3-queue-view {
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    background:var(--bg-cream);
+    transition:opacity .4s;
+    z-index:1;
+  }
+  .s3-queue-view.hidden { opacity:0; pointer-events:none; z-index:0; }
+
+  .queue-header {
+    padding:10px 18px; background:#F0F2F5;
+    border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:10px; flex-shrink:0;
+  }
+  .qh-title { font-size:12px; font-weight:700; color:var(--ink); flex:1; }
+  .qh-stat { font-size:9.5px; font-weight:600; color:var(--muted); }
+  .qh-badge { font-size:9px; font-weight:700; padding:2px 8px; border-radius:4px; }
+  .qb-flag { background:var(--amber-soft); color:var(--amber-dark); }
+  .qb-new  { background:var(--blue-soft);  color:var(--blue); }
+
+  .queue-table-head {
+    display:grid; grid-template-columns:200px 130px 100px 1fr 90px;
+    padding:6px 18px; gap:10px;
+    background:#F8F9FB; border-bottom:1px solid var(--line);
+    font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);
+    flex-shrink:0;
+  }
+  .queue-body { flex:1; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
+
+  .queue-row {
+    display:grid; grid-template-columns:200px 130px 100px 1fr 90px;
+    padding:10px 18px; gap:10px;
+    border-bottom:1px solid #F2F4F7; align-items:center;
+    cursor:pointer;
+    opacity:0; transform:translateY(6px);
+    transition:opacity .35s, transform .35s, background .2s;
+  }
+  .queue-row.shown { opacity:1; transform:none; }
+  .queue-row:hover { background:#F4F7FB; }
+  .queue-row.highlighted { background:#FFFBEB; border-left:3px solid var(--amber); }
+  .queue-row.highlighted:hover { background:#FEF3C7; }
+
+  .qr-matter { font-size:10.5px; font-weight:700; color:var(--ink); }
+  .qr-entity { font-size:10px; color:var(--ink-mid); }
+  .qr-type   { font-size:10px; color:var(--muted); }
+  .qr-conf-wrap { display:flex; align-items:center; gap:6px; }
+  .qr-conf-bar  { flex:1; height:5px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .qr-conf-fill { height:100%; border-radius:3px; }
+  .qr-conf-val  { font-size:9.5px; font-weight:700; white-space:nowrap; }
+  .conf-fill-amber { background:var(--amber); }
+  .conf-fill-green { background:var(--green); }
+  .conf-fill-red   { background:var(--red); }
+  .conf-val-amber  { color:var(--amber-dark); }
+  .conf-val-green  { color:var(--green); }
+  .conf-val-red    { color:var(--red); }
+
+  .qr-status { font-size:9px; font-weight:700; padding:2px 8px; border-radius:4px; text-align:center; }
+  .qs-review  { background:var(--amber-soft); color:var(--amber-dark); }
+  .qs-done    { background:var(--green-soft); color:var(--green); }
+  .qs-pending { background:var(--blue-soft);  color:var(--blue); }
+
+  /* WHY banner */
+  .why-banner {
+    margin:8px 18px 10px;
+    padding:10px 14px;
+    background:var(--amber-soft); border:1px solid #FDE68A;
+    border-radius:8px;
+    display:flex; align-items:flex-start; gap:10px;
+    opacity:0; transform:translateY(8px);
+    transition:opacity .4s, transform .4s;
+    flex-shrink:0;
+  }
+  .why-banner.shown { opacity:1; transform:none; }
+  .wb-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+  .wb-title { font-size:11px; font-weight:800; color:var(--amber-dark); margin-bottom:3px; }
+  .wb-body  { font-size:10.5px; color:#92400E; line-height:1.5; }
+  .wb-tags  { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
+  .wb-tag   { font-size:9px; font-weight:700; background:rgba(217,119,6,.12); color:var(--amber-dark); border-radius:4px; padding:2px 7px; }
+
+  /* clause review (hidden initially, shown after queue) */
+  .s3-clause-view {
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    background:var(--bg-cream);
+    opacity:0; pointer-events:none;
+    transition:opacity .4s;
+    z-index:0;
+  }
+  .s3-clause-view.shown { opacity:1; pointer-events:auto; z-index:2; }
+
+  .clause-header {
+    padding:10px 18px; background:#F0F2F5; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:10px; flex-shrink:0;
+  }
+  .ch-back {
+    font-size:10px; font-weight:600; color:var(--blue); cursor:pointer;
+    background:none; border:none; padding:0; font-family:'Inter',sans-serif;
+  }
+  .ch-title { font-size:12px; font-weight:700; color:var(--ink); flex:1; }
+  .ch-badge { font-size:9px; font-weight:700; padding:2px 8px; border-radius:4px; background:var(--amber-soft); color:var(--amber-dark); }
+
+  .clause-body { flex:1; padding:12px 18px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+
+  .clause-block {
+    border:1px solid var(--line); border-radius:8px; overflow:hidden;
+    opacity:0; transform:translateY(6px);
+    transition:opacity .4s, transform .4s;
+    flex-shrink:0;
+  }
+  .clause-block.shown { opacity:1; transform:none; }
+  .clause-block.accepted { border-color:var(--green); }
+  .clause-block.overridden { border-color:var(--red); }
+
+  .clause-head-row {
+    padding:7px 12px; background:#F8F9FB; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .ch-clause-title { font-size:9.5px; font-weight:700; color:var(--ink-mid); text-transform:uppercase; letter-spacing:.06em; }
+  .ch-agent-rec    { font-size:9px; color:var(--teal); font-weight:600; }
+
+  .diff-zone { padding:8px 12px; display:flex; gap:8px; }
+  .diff-col  { flex:1; display:flex; flex-direction:column; gap:4px; }
+  .diff-col-label { font-size:8.5px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+  .diff-del { background:var(--red-soft); border-radius:4px; padding:5px 9px; font-size:10.5px; color:var(--red); line-height:1.4; }
+  .diff-ins { background:var(--green-soft); border-radius:4px; padding:5px 9px; font-size:10.5px; color:#166534; line-height:1.4; }
+
+  .action-zone { display:flex; gap:7px; padding:0 12px 10px; align-items:center; }
+  .btn { font-size:10px; font-weight:700; border-radius:5px; border:none; padding:5px 14px; cursor:pointer; transition:opacity .2s, transform .1s; font-family:'Inter',sans-serif; }
+  .btn:active { transform:scale(.96); }
+  .btn-accept { background:var(--green); color:#fff; }
+  .btn-edit   { background:#fff; color:var(--ink); border:1.5px solid var(--line); }
+  .btn-override { background:var(--red-soft); color:var(--red); border:1.5px solid #FECACA; }
+  .az-rag-note { font-size:9px; color:var(--muted); font-family:'JetBrains Mono',monospace; margin-left:auto; }
+
+  .accepted-overlay {
+    display:flex; align-items:center; gap:8px;
+    padding:8px 12px; border-top:1px solid;
+    font-size:11px; font-weight:700;
+    opacity:0; transition:opacity .3s;
+  }
+  .accepted-overlay.shown { opacity:1; }
+  .ao-green { background:var(--green-soft); border-top-color:var(--green); color:var(--green); }
+
+  /* ─────────────────────────────────────────
+     SCENE 4 — AUDIT TIMELINE
+  ───────────────────────────────────────── */
+  .s4-layout { flex:1; display:flex; flex-direction:column; overflow:hidden; background:var(--bg-cream); }
+
+  .s4-header {
+    padding:10px 20px; background:#F0F2F5; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:12px; flex-shrink:0;
+  }
+  .s4h-title { font-size:12px; font-weight:700; color:var(--ink); flex:1; }
+  .s4h-tag { font-size:9px; font-weight:700; padding:2px 8px; border-radius:4px; border:1px solid var(--line); color:var(--muted); background:#fff; }
+  .s4h-tagok { background:var(--green-soft); border-color:var(--green); color:var(--green); }
+
+  /* Horizontal timeline */
+  .s4-timeline-scroll {
+    padding:28px 40px 16px;
+    display:flex; flex-direction:column; gap:0;
+    overflow:hidden; flex-shrink:0;
+  }
+
+  /* node track */
+  .timeline-track {
+    display:flex; align-items:flex-start; gap:0; position:relative;
+    opacity:0; transition:opacity .6s;
+  }
+  .timeline-track.shown { opacity:1; }
+
+  .tl-node {
+    display:flex; flex-direction:column; align-items:center;
+    flex:1; position:relative;
+  }
+
+  /* connector line */
+  .tl-node::before {
+    content:'';
+    position:absolute; top:18px; left:calc(-50% + 18px); right:calc(50% + 18px);
+    height:2px; background:var(--line);
+    z-index:0;
+    transition:background .6s;
+  }
+  .tl-node:first-child::before { display:none; }
+  .tl-node.activated::before { background:var(--teal-mid); }
+
+  .tl-circle {
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; z-index:1;
+    border:2px solid var(--line); background:#fff;
+    transition:border-color .4s, background .4s, transform .3s;
+    cursor:default;
+  }
+  .tl-node.activated .tl-circle {
+    border-color:var(--teal); background:var(--teal-soft);
+    transform:scale(1.05);
+  }
+  .tl-node.flagged .tl-circle {
+    border-color:var(--amber); background:var(--amber-soft);
+  }
+  .tl-node.human .tl-circle {
+    border-color:var(--purple); background:var(--purple-soft);
+  }
+  .tl-node.success .tl-circle {
+    border-color:var(--green); background:var(--green-soft);
+  }
+  .tl-node.learning .tl-circle {
+    border-color:var(--blue); background:var(--blue-soft);
+  }
+
+  .tl-label { font-size:9px; font-weight:700; color:var(--muted); margin-top:6px; text-align:center; white-space:nowrap; line-height:1.3; max-width:110px; }
+  .tl-time  { font-size:8.5px; color:var(--gray-3); font-family:'JetBrains Mono',monospace; margin-top:2px; }
+  .tl-node.activated .tl-label { color:var(--ink-mid); }
+
+  /* detail cards below timeline */
+  .s4-cards {
+    flex:1; padding:12px 40px;
+    display:flex; flex-direction:column; gap:8px;
+    overflow:hidden;
+  }
+
+  .s4-detail-card {
+    border-radius:8px; border:1px solid var(--line);
+    overflow:hidden;
+    opacity:0; transform:translateY(8px);
+    transition:opacity .4s, transform .4s;
+  }
+  .s4-detail-card.shown { opacity:1; transform:none; }
+
+  .sdc-head {
+    padding:6px 14px; display:flex; align-items:center; gap:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .sdc-icon  { font-size:12px; }
+  .sdc-title { font-size:10px; font-weight:700; color:var(--ink); flex:1; }
+  .sdc-time  { font-size:9px; font-family:'JetBrains Mono',monospace; color:var(--muted); }
+  .sdc-badge { font-size:8.5px; font-weight:700; border-radius:3px; padding:2px 7px; }
+  .sdb-auto   { background:var(--teal-soft); color:var(--teal); }
+  .sdb-flag   { background:var(--amber-soft); color:var(--amber-dark); }
+  .sdb-human  { background:var(--purple-soft); color:var(--purple); }
+  .sdb-done   { background:var(--green-soft); color:var(--green); }
+  .sdb-learn  { background:var(--blue-soft); color:var(--blue); }
+
+  .sdc-body { padding:7px 14px; font-size:10px; color:var(--ink-mid); line-height:1.6; background:#FAFBFD; }
+  .sdc-code { font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--muted); }
+
+  /* retraining pulse */
+  .retrain-pulse {
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px; background:linear-gradient(135deg, #EFF6FF, #EDE9FE);
+    border:1px solid #C7D2FE; border-radius:8px;
+    opacity:0; transform:translateY(6px);
+    transition:opacity .5s, transform .5s;
+    flex-shrink:0;
+  }
+  .retrain-pulse.shown { opacity:1; transform:none; }
+  .rp-icon { font-size:20px; animation:pulse-glow 1.8s infinite; }
+  @keyframes pulse-glow {
+    0%,100%{filter:drop-shadow(0 0 0px rgba(99,102,241,0))}
+    50%{filter:drop-shadow(0 0 8px rgba(99,102,241,.7))}
+  }
+  .rp-text { flex:1; }
+  .rp-title { font-size:11px; font-weight:700; color:#3730A3; margin-bottom:2px; }
+  .rp-body  { font-size:10px; color:#4338CA; line-height:1.4; }
+  .rp-tag   { font-size:9px; font-weight:700; background:#C7D2FE; color:#3730A3; border-radius:4px; padding:2px 8px; white-space:nowrap; }
+
+  /* ── CONTROLS ── */
+  .demo-controls {
+    height:52px; background:#1A2535;
+    border-top:1px solid rgba(255,255,255,.08);
+    display:flex; align-items:center; justify-content:center; gap:20px;
+    flex-shrink:0;
+  }
+  .ctrl-btn {
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+    color:rgba(255,255,255,.7); border-radius:8px; padding:7px 20px;
+    font-size:11px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif;
+    transition:background .2s, color .2s;
+  }
+  .ctrl-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+  .ctrl-btn:disabled { opacity:.3; cursor:default; }
+  .ctrl-btn.primary {
+    background:var(--teal); border-color:var(--teal-dark); color:#fff;
+    padding:7px 28px; font-size:12px;
+  }
+  .ctrl-btn.primary:hover { background:var(--teal-dark); }
+  .ctrl-btn.primary:disabled { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.15); color:rgba(255,255,255,.3); }
+
+  .scene-dots { display:flex; gap:8px; align-items:center; }
+  .s-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.2); transition:background .3s, width .3s; cursor:default; }
+  .s-dot.active { background:var(--teal); width:20px; border-radius:4px; }
+  .s-dot.done   { background:rgba(0,137,123,.5); }
+
+  .ctrl-scene-info { font-size:10px; color:rgba(255,255,255,.35); font-family:'JetBrains Mono',monospace; white-space:nowrap; }
+
+  /* ── CURSOR SIM ── */
+  .cursor {
+    position:absolute; width:16px; height:16px; pointer-events:none; z-index:999;
+    transition:left .6s cubic-bezier(.4,0,.2,1), top .6s cubic-bezier(.4,0,.2,1);
+  }
+  .cursor svg { filter:drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+  .cursor-ring {
+    position:absolute; width:24px; height:24px; border-radius:50%;
+    border:2px solid var(--teal); top:-4px; left:-4px; opacity:0;
+  }
+  .cursor.clicking .cursor-ring { animation:click-pulse .3s ease; }
+  @keyframes click-pulse {
+    0%   { transform:scale(1); opacity:1; }
+    50%  { transform:scale(2.2); opacity:.4; }
+    100% { transform:scale(1); opacity:0; }
+  }
+
+  /* ── SCENE TRANSITION FLASH ── */
+  .scene-transition {
+    position:absolute; inset:0; background:rgba(15,25,35,.65);
+    z-index:50; opacity:0; pointer-events:none;
+    display:flex; align-items:center; justify-content:center;
+    transition:opacity .3s;
+  }
+  .scene-transition.show { opacity:1; pointer-events:auto; }
+  .st-pill {
+    font-size:14px; font-weight:800; color:#fff;
+    background:rgba(0,137,123,.92); border-radius:10px;
+    padding:12px 30px; letter-spacing:.04em;
+    box-shadow:0 8px 32px rgba(0,0,0,.4);
+  }
+  .st-sub { font-size:10px; font-weight:500; color:rgba(255,255,255,.6); text-align:center; margin-top:4px; letter-spacing:.02em; }
+</style>
+</head>
+<body>
+
+<div class="demo-frame">
+
+  <!-- Top bar -->
+  <div class="demo-topbar">
+    <div class="demo-dots">
+      <div class="demo-dot dd-r"></div>
+      <div class="demo-dot dd-y"></div>
+      <div class="demo-dot dd-g"></div>
+    </div>
+    <div class="demo-url">elevate.ai / intake-console · GlobalCorp NDA · Case 2 path — redlines received</div>
+    <div class="demo-badge">LIVE DEMO</div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+  <!-- Content -->
+  <div class="demo-content" id="demoContent">
+
+    <!-- ═══════════════════════════════════
+         SCENE 1 — Alex emails legal@
+    ═══════════════════════════════════ -->
+    <div class="scene active" id="scene1">
+      <div class="screen-shell">
+        <div class="titlebar">
+          <div class="tb-dot tb-r"></div><div class="tb-dot tb-y"></div><div class="tb-dot tb-g"></div>
+          <div class="tb-title">legal@elevate.com — Shared Inbox</div>
+        </div>
+        <div class="inbox-layout">
+          <div class="inbox-sidebar">
+            <div class="is-header">📬 Inbox</div>
+            <div class="is-folder active">All matters <span class="f-count">1</span></div>
+            <div class="is-folder">NDAs</div>
+            <div class="is-folder">Vendor contracts</div>
+            <div class="is-folder">Compliance</div>
+            <div class="is-folder">Escalated</div>
+          </div>
+          <div class="inbox-list" id="inboxList">
+            <div class="email-row" id="email1" style="position:relative">
+              <div class="unread-dot"></div>
+              <div class="er-from">Alex Chen <span class="er-time">09:14</span></div>
+              <div class="er-subj">NDA needed — GlobalCorp</div>
+              <div class="er-prev">"Need an NDA for GlobalCorp ASAP, meeting tomorrow"</div>
+            </div>
+          </div>
+          <div class="email-detail" id="emailDetail">
+            <div class="ed-from">👤 Alex Chen &lt;alex.chen@elevate.com&gt;</div>
+            <div class="ed-subject">NDA needed — GlobalCorp</div>
+            <div class="ed-meta">To: legal@elevate.com · 09:14 · Today</div>
+            <div class="ed-body" id="emailBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         SCENE 2 — AGENT READS IT
+         Left: frozen email  |  Right: terminal
+    ═══════════════════════════════════ -->
+    <div class="scene" id="scene2">
+      <div class="s2-shell">
+        <!-- Left email pane -->
+        <div class="s2-email-pane">
+          <div class="s2-email-header">
+            <div class="s2eh-label">Inbound — legal@elevate.com · 09:14</div>
+            <div class="s2eh-from">👤 Alex Chen &lt;alex.chen@elevate.com&gt;</div>
+            <div class="s2eh-subj">NDA needed — GlobalCorp</div>
+            <div class="s2eh-meta">To: legal@elevate.com · Today, 09:14</div>
+          </div>
+          <div class="s2-email-body">
+            Hi legal team,<br><br>
+            We have a new prospect — <span class="s2-email-highlight">GlobalCorp</span> — and we're meeting them tomorrow. I need a <span class="s2-email-highlight">standard NDA</span> sent to their counsel today.<br><br>
+            Can you handle this?<br><br>
+            Thanks,<br>Alex
+          </div>
+        </div>
+
+        <!-- Right terminal -->
+        <div class="s2-terminal">
+          <div class="term-topbar">
+            <div class="term-dot td-r"></div>
+            <div class="term-dot td-y"></div>
+            <div class="term-dot td-g"></div>
+            <div class="term-title">intake_agent · GlobalCorp NDA · pid 4821</div>
+          </div>
+          <div class="term-body">
+
+            <!-- Confidence hero -->
+            <div class="conf-hero" id="confHero">
+              <div>
+                <div class="conf-hero-label">Agent confidence</div>
+                <div class="conf-hero-number conf-green" id="confNumber">—</div>
+              </div>
+              <div class="conf-bar-hero">
+                <div class="conf-bar-hero-fill" id="confHeroFill" style="width:0%;background:#4ADE80;"></div>
+              </div>
+            </div>
+
+            <!-- Log lines -->
+            <div class="tlog" id="tl1"><span class="tl-ts">09:14:03  </span><span class="tl-ok">✓</span><span class="tl-muted">  classify_matter()</span>  <span class="tl-ok">→ nda:standard | counterparty: GlobalCorp</span></div>
+            <div class="tlog" id="tl2"><span class="tl-ts">09:14:04  </span><span class="tl-ok">✓</span><span class="tl-muted">  conflicts_check(GlobalCorp)</span>  <span class="tl-ok">→ clear (0 hits)</span></div>
+            <div class="tlog" id="tl3"><span class="tl-ts">09:14:05  </span><span class="tl-ok">✓</span><span class="tl-muted">  kyc_verify(GlobalCorp)</span>  <span class="tl-ok">→ passed</span></div>
+            <div class="tlog" id="tl4"><span class="tl-ts">09:14:06  </span><span class="tl-ok">✓</span><span class="tl-muted">  send_nda(template="standard_v4")</span>  <span class="tl-info">→ DocuSign link sent</span></div>
+            <div class="tlog" id="tl5" style="margin-top:8px"><span class="tl-ts">10:47:21  </span><span class="tl-warn">⚠</span><span class="tl-muted">  redlines_received()</span>  <span class="tl-warn">→ 2 clauses OUTSIDE playbook</span></div>
+            <div class="tlog" id="tl6"><span class="tl-ts">10:47:21  </span><span class="tl-warn">⚠</span><span class="tl-muted">  term_clause</span>  <span class="tl-warn">10 yr  vs playbook 3 yr</span></div>
+            <div class="tlog" id="tl7"><span class="tl-ts">10:47:21  </span><span class="tl-warn">⚠</span><span class="tl-muted">  ip_carveout</span>  <span class="tl-warn">broad exclusion  vs scoped exclusion</span></div>
+            <div class="tlog" id="tl8"><span class="tl-ts">10:47:22  </span><span class="tl-err">✗</span><span class="tl-muted">  recalculate_confidence()</span>  <span class="tl-err">→ 91% → 34%  GATE TRIPPED</span></div>
+
+            <!-- Alert banner -->
+            <div class="term-alert" id="termAlert">
+              <div class="ta-icon">🚨</div>
+              <div>
+                <div class="ta-title">Cannot act autonomously — escalating to Legal Ops</div>
+                <div class="ta-body">rag_lookup(clause_library) complete. Counter-proposals packaged.<br>Thread ownership transferred → Legal Ops review queue.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         SCENE 3 — TRIAGE QUEUE → CLAUSE REVIEW
+    ═══════════════════════════════════ -->
+    <div class="scene" id="scene3" style="flex-direction:column;">
+      <div class="titlebar" style="flex-shrink:0;">
+        <div class="tb-dot tb-r"></div><div class="tb-dot tb-y"></div><div class="tb-dot tb-g"></div>
+        <div class="tb-title">Legal Ops — Matter Triage Queue</div>
+      </div>
+      <div class="s3-layout" style="flex:1;">
+
+        <!-- Queue view -->
+        <div class="s3-queue-view" id="s3QueueView">
+          <div class="queue-header">
+            <div class="qh-title">Triage Queue</div>
+            <div class="qh-stat">4 matters · 1 needs attention</div>
+            <div class="qh-badge qb-flag" id="queueFlag">⚠ 1 flagged</div>
+          </div>
+          <div class="queue-table-head">
+            <div>Matter</div><div>Counterparty</div><div>Type</div><div>Agent confidence</div><div>Status</div>
+          </div>
+          <div class="queue-body">
+            <div class="queue-row" id="qr1">
+              <div class="qr-matter">Vendor MSA — Acme Corp</div>
+              <div class="qr-entity">Acme Corp</div>
+              <div class="qr-type">MSA</div>
+              <div class="qr-conf-wrap"><div class="qr-conf-bar"><div class="qr-conf-fill conf-fill-green" style="width:94%"></div></div><span class="qr-conf-val conf-val-green">94%</span></div>
+              <div class="qr-status qs-done">✓ Complete</div>
+            </div>
+            <div class="queue-row highlighted" id="qr2" onclick="openClauseReview()">
+              <div class="qr-matter" style="color:var(--amber-dark);">⚠ GlobalCorp NDA</div>
+              <div class="qr-entity">GlobalCorp</div>
+              <div class="qr-type">NDA</div>
+              <div class="qr-conf-wrap"><div class="qr-conf-bar"><div class="qr-conf-fill conf-fill-amber" style="width:34%"></div></div><span class="qr-conf-val conf-val-amber">34%</span></div>
+              <div class="qr-status qs-review">Review now</div>
+            </div>
+            <div class="queue-row" id="qr3">
+              <div class="qr-matter">SaaS License — TechCo</div>
+              <div class="qr-entity">TechCo</div>
+              <div class="qr-type">License</div>
+              <div class="qr-conf-wrap"><div class="qr-conf-bar"><div class="qr-conf-fill conf-fill-green" style="width:88%"></div></div><span class="qr-conf-val conf-val-green">88%</span></div>
+              <div class="qr-status qs-done">✓ Complete</div>
+            </div>
+            <div class="queue-row" id="qr4">
+              <div class="qr-matter">IP Assignment — StartupX</div>
+              <div class="qr-entity">StartupX</div>
+              <div class="qr-type">IP Assignment</div>
+              <div class="qr-conf-wrap"><div class="qr-conf-bar"><div class="qr-conf-fill conf-fill-green" style="width:79%"></div></div><span class="qr-conf-val conf-val-green">79%</span></div>
+              <div class="qr-status qs-pending">In progress</div>
+            </div>
+          </div>
+
+          <!-- WHY banner -->
+          <div class="why-banner" id="whyBanner">
+            <div class="wb-icon">🤔</div>
+            <div>
+              <div class="wb-title">Why is GlobalCorp NDA flagged?</div>
+              <div class="wb-body">Agent confidence fell from <strong>91% → 34%</strong> when redlines arrived. Two returned clauses sit outside the corporate playbook — agent cannot auto-apply them without breaching policy guardrails.</div>
+              <div class="wb-tags">
+                <span class="wb-tag">term_clause: 10yr vs 3yr playbook</span>
+                <span class="wb-tag">ip_carveout: broad vs scoped</span>
+                <span class="wb-tag">Counter-proposals ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clause review (appears on click) -->
+        <div class="s3-clause-view" id="s3ClauseView">
+          <div class="clause-header">
+            <button class="ch-back" onclick="backToQueue()">← Queue</button>
+            <div class="ch-title">GlobalCorp NDA · Agent brief — 2 clauses for review</div>
+            <div class="ch-badge" id="clauseBadge">2 items pending</div>
+          </div>
+          <div class="clause-body">
+
+            <div class="clause-block" id="clause1">
+              <div class="clause-head-row">
+                <div class="ch-clause-title">Clause 1 — Confidentiality Term</div>
+                <div class="ch-agent-rec">Agent recommends: reject & counter</div>
+              </div>
+              <div class="diff-zone">
+                <div class="diff-col">
+                  <div class="diff-col-label">GlobalCorp proposes</div>
+                  <div class="diff-del">Obligations survive for <strong>10 years</strong> after termination</div>
+                </div>
+                <div class="diff-col">
+                  <div class="diff-col-label">Agent counter-position</div>
+                  <div class="diff-ins">Obligations survive for <strong>3 years</strong> after termination</div>
+                </div>
+              </div>
+              <div class="action-zone" id="actions1">
+                <button class="btn btn-accept" id="acceptBtn1" onclick="acceptClause(1)">✓ Accept counter</button>
+                <button class="btn btn-edit">✎ Edit</button>
+                <button class="btn btn-override">✕ Override</button>
+                <div class="az-rag-note">Sourced: 18 prior NDAs via RAG</div>
+              </div>
+              <div class="accepted-overlay ao-green" id="accepted1">✓ Counter-position accepted — response queued for GlobalCorp</div>
+            </div>
+
+            <div class="clause-block" id="clause2">
+              <div class="clause-head-row">
+                <div class="ch-clause-title">Clause 2 — IP Carve-out</div>
+                <div class="ch-agent-rec">Agent recommends: narrow the scope</div>
+              </div>
+              <div class="diff-zone">
+                <div class="diff-col">
+                  <div class="diff-col-label">GlobalCorp proposes</div>
+                  <div class="diff-del">Excludes <strong>all pre-existing IP</strong> from confidentiality obligations</div>
+                </div>
+                <div class="diff-col">
+                  <div class="diff-col-label">Agent counter-position</div>
+                  <div class="diff-ins">Excludes pre-existing IP <strong>documented prior to NDA execution date</strong></div>
+                </div>
+              </div>
+              <div class="action-zone" id="actions2">
+                <button class="btn btn-accept" id="acceptBtn2" onclick="acceptClause(2)">✓ Accept counter</button>
+                <button class="btn btn-edit">✎ Edit</button>
+                <button class="btn btn-override">✕ Override</button>
+                <div class="az-rag-note">Sourced: 11 prior NDAs via RAG</div>
+              </div>
+              <div class="accepted-overlay ao-green" id="accepted2">✓ Accepted — revised NDA being sent to GlobalCorp now</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         SCENE 4 — AUDIT TIMELINE
+    ═══════════════════════════════════ -->
+    <div class="scene" id="scene4">
+      <div class="s4-layout">
+        <div class="titlebar">
+          <div class="tb-dot tb-r"></div><div class="tb-dot tb-y"></div><div class="tb-dot tb-g"></div>
+          <div class="tb-title">Audit Trail — GlobalCorp NDA · Full system log</div>
+        </div>
+        <div class="s4-header">
+          <div class="s4h-title">Every decision. Every reason. Every actor. Fully traceable.</div>
+          <div class="s4h-tag">Case 2 — HITL path</div>
+          <div class="s4h-tag s4h-tagok" id="s4resolved" style="opacity:0">✓ Resolved</div>
+        </div>
+
+        <!-- Horizontal timeline -->
+        <div class="s4-timeline-scroll">
+          <div class="timeline-track" id="tlTrack">
+            <div class="tl-node" id="tn1">
+              <div class="tl-circle">📧</div>
+              <div class="tl-label">Email<br>received</div>
+              <div class="tl-time">09:14:03</div>
+            </div>
+            <div class="tl-node" id="tn2">
+              <div class="tl-circle">🔍</div>
+              <div class="tl-label">Classified<br>+ verified</div>
+              <div class="tl-time">09:14:05</div>
+            </div>
+            <div class="tl-node" id="tn3">
+              <div class="tl-circle">📤</div>
+              <div class="tl-label">NDA sent<br>to counsel</div>
+              <div class="tl-time">09:14:06</div>
+            </div>
+            <div class="tl-node flagged" id="tn4">
+              <div class="tl-circle">⚠️</div>
+              <div class="tl-label">Redlines<br>flagged</div>
+              <div class="tl-time">10:47:21</div>
+            </div>
+            <div class="tl-node human" id="tn5">
+              <div class="tl-circle">👩‍⚖️</div>
+              <div class="tl-label">Legal Ops<br>review</div>
+              <div class="tl-time">11:09:44</div>
+            </div>
+            <div class="tl-node success" id="tn6">
+              <div class="tl-circle">✅</div>
+              <div class="tl-label">NDA<br>signed</div>
+              <div class="tl-time">11:21:00</div>
+            </div>
+            <div class="tl-node learning" id="tn7">
+              <div class="tl-circle">🧠</div>
+              <div class="tl-label">Training<br>signal</div>
+              <div class="tl-time">11:21:01</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail cards -->
+        <div class="s4-cards">
+          <div class="s4-detail-card" id="sdc1">
+            <div class="sdc-head">
+              <div class="sdc-icon">🤖</div>
+              <div class="sdc-title">Agent classified, verified, sent standard NDA autonomously</div>
+              <div class="sdc-time">09:14:03–06</div>
+              <div class="sdc-badge sdb-auto">Autonomous</div>
+            </div>
+            <div class="sdc-body"><span class="sdc-code">classify → conflicts_check → kyc_verify → send_nda(template="standard_v4")</span><br>Confidence: 91% · all gates passed · no human needed</div>
+          </div>
+          <div class="s4-detail-card" id="sdc2">
+            <div class="sdc-head">
+              <div class="sdc-icon">⚠️</div>
+              <div class="sdc-title">Redlines returned — 2 clauses outside playbook · confidence dropped 91% → 34%</div>
+              <div class="sdc-time">10:47:21</div>
+              <div class="sdc-badge sdb-flag">Flagged</div>
+            </div>
+            <div class="sdc-body">Agent halted all downstream automation. RAG lookup generated counter-proposals. Escalated to Legal Ops with full brief.</div>
+          </div>
+          <div class="s4-detail-card" id="sdc3">
+            <div class="sdc-head">
+              <div class="sdc-icon">👩‍⚖️</div>
+              <div class="sdc-title">Lawyer accepted both counter-proposals · revised NDA sent · GlobalCorp signed</div>
+              <div class="sdc-time">11:09–11:21</div>
+              <div class="sdc-badge sdb-human">Human</div>
+            </div>
+            <div class="sdc-body">2-minute review. 0 manual drafting. Agent brief contained everything needed to decide.</div>
+          </div>
+          <!-- Retraining pulse -->
+          <div class="retrain-pulse" id="retrainPulse">
+            <div class="rp-icon">🧠</div>
+            <div class="rp-text">
+              <div class="rp-title">Learning loop triggered — automatically</div>
+              <div class="rp-body">Lawyer approval → labelled training example created. Confidence model recalibration queued. Same clause pattern will be flagged earlier next time.</div>
+            </div>
+            <div class="rp-tag">Not in prod until regression passes</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scene transition overlay -->
+    <div class="scene-transition" id="sceneTransition">
+      <div>
+        <div class="st-pill" id="transLabel"></div>
+        <div class="st-sub" id="transSub"></div>
+      </div>
+    </div>
+
+    <!-- Simulated cursor -->
+    <div class="cursor" id="cursor" style="left:400px;top:300px">
+      <div class="cursor-ring" id="cursorRing"></div>
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path d="M 2 2 L 2 13 L 5.5 10 L 8 14.5 L 9.5 13.8 L 7 9.3 L 11 9.3 Z" fill="white" stroke="#1A2332" stroke-width="0.8"/>
+      </svg>
+    </div>
+
+  </div><!-- /demo-content -->
+
+  <!-- Controls -->
+  <div class="demo-controls">
+    <button class="ctrl-btn" id="prevBtn" onclick="prevScene()">← Back</button>
+    <div class="scene-dots" id="sceneDots">
+      <div class="s-dot active"></div>
+      <div class="s-dot"></div>
+      <div class="s-dot"></div>
+      <div class="s-dot"></div>
+    </div>
+    <button class="ctrl-btn primary" id="nextBtn" onclick="nextScene()">Next Scene →</button>
+    <div class="ctrl-scene-info" id="ctrlInfo">Scene 1 of 4</div>
+  </div>
+
+</div><!-- /demo-frame -->
+
+<script>
+// ── STATE ──
+let currentScene = 0;
+let sceneAnimated = [false, false, false, false];
+let clause1Done = false;
+let clause2Done = false;
+
+const SCENES = [
+  { id:'scene1', label:'Scene 1 — The email lands',          sub:'Alex sends an unstructured request to legal@elevate.com' },
+  { id:'scene2', label:'Scene 2 — The agent reads it',       sub:'91% confidence → NDA sent → redlines back → 34% → escalate' },
+  { id:'scene3', label:'Scene 3 — Legal Ops reviews',        sub:'Triage queue, WHY it was flagged, accept or override' },
+  { id:'scene4', label:'Scene 4 — Full audit trail',         sub:'Every action, every actor, learning loop triggered' },
+];
+
+// ── HELPERS ──
+function q(id){ return document.getElementById(id); }
+function show(el, delay=0){
+  if(!el) return;
+  setTimeout(()=>{ el.classList.add('shown'); }, delay);
+}
+function moveCursor(x, y, delay=0){
+  setTimeout(()=>{
+    const c = q('cursor');
+    c.style.left = x+'px'; c.style.top = y+'px';
+  }, delay);
+}
+function clickAt(x, y, cb, delay=0){
+  moveCursor(x, y, delay);
+  setTimeout(()=>{
+    const c = q('cursor');
+    c.classList.add('clicking');
+    const ring = q('cursorRing');
+    ring.style.animation='none';
+    void ring.offsetWidth;
+    ring.style.animation='click-pulse .3s ease';
+    setTimeout(()=>{ c.classList.remove('clicking'); if(cb) cb(); }, 350);
+  }, delay + 650);
+}
+function updateDots(){
+  document.querySelectorAll('.s-dot').forEach((d,i)=>{
+    d.classList.remove('active','done');
+    if(i < currentScene)  d.classList.add('done');
+    if(i === currentScene) d.classList.add('active');
+  });
+  q('ctrlInfo').textContent = 'Scene ' + (currentScene+1) + ' of 4';
+  q('prevBtn').disabled = (currentScene === 0);
+  q('nextBtn').disabled = (currentScene === SCENES.length-1);
+  // update progress fill
+  q('progress').style.width = ((currentScene+1)/SCENES.length * 100) + '%';
+}
+
+// ── SCENE TRANSITIONS ──
+function goScene(idx){
+  if(idx === currentScene || idx < 0 || idx >= SCENES.length) return;
+  const t = q('sceneTransition');
+  q('transLabel').textContent = SCENES[idx].label;
+  q('transSub').textContent   = SCENES[idx].sub;
+  t.classList.add('show');
+  setTimeout(()=>{
+    q(SCENES[currentScene].id).classList.remove('active');
+    currentScene = idx;
+    q(SCENES[currentScene].id).classList.add('active');
+    updateDots();
+    // Remove overlay first, THEN animate — so animation plays on a visible scene
+    setTimeout(()=>{
+      t.classList.remove('show');
+      if(!sceneAnimated[currentScene]){
+        setTimeout(()=>animateScene(currentScene), 350);
+      }
+    }, 300);
+  }, 400);
+}
+function nextScene(){ goScene(currentScene+1); }
+function prevScene(){ goScene(currentScene-1); }
+
+// ── TYPEWRITER ──
+function typeText(el, text, speed=22, cb){
+  // Convert newlines to a separator we can split on
+  const parts = text.split('\n');
+  let flatChars = [];
+  parts.forEach((part, pi) => {
+    for(let c of part) flatChars.push({type:'char', val:c});
+    if(pi < parts.length-1) flatChars.push({type:'br'});
+  });
+  let i=0; el.innerHTML=''; el.classList.add('typing');
+  const t = setInterval(()=>{
+    if(i >= flatChars.length){ clearInterval(t); el.classList.remove('typing'); if(cb) cb(); return; }
+    const item = flatChars[i++];
+    if(item.type === 'br') el.innerHTML += '<br>';
+    else el.innerHTML += item.val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }, speed);
+}
+
+// ── SCENE ANIMATIONS ──
+function animateScene(idx){
+  sceneAnimated[idx] = true;
+  if(idx===0) animScene1();
+  if(idx===1) animScene2();
+  if(idx===2) animScene3();
+  if(idx===3) animScene4();
+}
+
+/* ── SCENE 1 ── */
+function animScene1(){
+  setTimeout(()=> q('email1').classList.add('shown'), 400);
+  moveCursor(520, 130, 800);
+  clickAt(520, 130, ()=>{
+    q('email1').classList.add('selected');
+    q('emailDetail').classList.add('visible');
+    setTimeout(()=>{
+      typeText(q('emailBody'),
+        'Hi legal team,\n\nWe have a new prospect — GlobalCorp — and we\'re meeting them tomorrow. I need a standard NDA sent to their counsel today.\n\nCan you handle this?\n\nThanks,\nAlex',
+        20);
+    }, 400);
+  }, 1100);
+}
+
+/* ── SCENE 2 ── */
+function animScene2(){
+  // show confidence hero immediately
+  show(q('confHero'), 100);
+
+  // Step 1: count UP to 91% (agent is scanning — feels alive)
+  setTimeout(()=>{
+    const num  = q('confNumber');
+    const fill = q('confHeroFill');
+    if(!num || !fill) return;
+    let val = 0;
+    num.classList.add('conf-green');
+    const up = setInterval(()=>{
+      val += 4;
+      if(val >= 91){ val = 91; clearInterval(up); }
+      num.textContent = val + '%';
+      fill.style.width = val + '%';
+      fill.style.background = '#4ADE80';
+    }, 18);
+  }, 300);
+
+  // terminal logs appear one by one — after hero reaches 91%
+  const normalLogs = ['tl1','tl2','tl3','tl4'];
+  normalLogs.forEach((id,i)=> show(q(id), 900 + i*550));
+
+  // redline warning logs burst in
+  const warnLogs = ['tl5','tl6','tl7','tl8'];
+  warnLogs.forEach((id,i)=> show(q(id), 3700 + i*350));
+
+  // Step 2: confidence DROPS from 91 → 34 (dramatic moment)
+  setTimeout(()=>{
+    const num  = q('confNumber');
+    const fill = q('confHeroFill');
+    if(!num || !fill) return;
+    let val = 91;
+    const down = setInterval(()=>{
+      val -= 3;
+      if(val <= 34){ val = 34; clearInterval(down); }
+      num.textContent = val + '%';
+      fill.style.width = val + '%';
+      if(val < 60){
+        num.classList.remove('conf-green');
+        num.classList.add('conf-red');
+        fill.style.background = '#F87171';
+      }
+    }, 55);
+  }, 5000);
+
+  // alert banner after drop completes
+  show(q('termAlert'), 6200);
+
+  // cursor travels across terminal
+  moveCursor(850, 200, 400);
+  moveCursor(850, 260, 1500);
+  moveCursor(850, 320, 2200);
+  moveCursor(850, 380, 2900);
+  moveCursor(920, 450, 4000);
+  moveCursor(920, 560, 5200);
+}
+
+/* ── SCENE 3 ── */
+function animScene3(){
+  // Queue rows appear staggered
+  ['qr1','qr2','qr3','qr4'].forEach((id,i)=> show(q(id), 300 + i*180));
+
+  // WHY banner appears after rows
+  show(q('whyBanner'), 1400);
+
+  // cursor hovers over GlobalCorp row
+  moveCursor(650, 330, 800);
+}
+
+function openClauseReview(){
+  // fade out queue, show clause view
+  q('s3QueueView').classList.add('hidden');
+  const cv = q('s3ClauseView');
+  cv.classList.add('shown');
+
+  // clauses appear
+  setTimeout(()=> q('clause1').classList.add('shown'), 300);
+  setTimeout(()=> q('clause2').classList.add('shown'), 700);
+
+  // cursor moves to accept button 1
+  moveCursor(460, 370, 1000);
+}
+
+function backToQueue(){
+  q('s3ClauseView').classList.remove('shown');
+  q('s3QueueView').classList.remove('hidden');
+}
+
+function acceptClause(n){
+  if(n===1 && !clause1Done){
+    clause1Done = true;
+    q('actions1').style.opacity='0.3';
+    q('actions1').style.pointerEvents='none';
+    q('accepted1').classList.add('shown');
+    q('clause1').classList.add('accepted');
+    updateClauseBadge();
+    moveCursor(460, 520, 400);
+  }
+  if(n===2 && !clause2Done){
+    clause2Done = true;
+    q('actions2').style.opacity='0.3';
+    q('actions2').style.pointerEvents='none';
+    q('accepted2').classList.add('shown');
+    q('clause2').classList.add('accepted');
+    updateClauseBadge();
+  }
+}
+function updateClauseBadge(){
+  const done = (clause1Done?1:0)+(clause2Done?1:0);
+  const badge = q('clauseBadge');
+  if(done===0){ badge.textContent='2 items pending'; badge.style.background=''; badge.style.color=''; }
+  if(done===1){ badge.textContent='1 item pending'; }
+  if(done===2){
+    badge.textContent='✓ All reviewed';
+    badge.style.background='var(--green-soft)';
+    badge.style.color='var(--green)';
+  }
+}
+
+/* ── SCENE 4 ── */
+function animScene4(){
+  // Timeline track fades in
+  show(q('tlTrack'), 300);
+
+  // Nodes light up one by one
+  const nodes  = ['tn1','tn2','tn3','tn4','tn5','tn6','tn7'];
+  const delays = [500, 900, 1300, 1800, 2400, 3000, 3600];
+  nodes.forEach((id,i)=>{
+    setTimeout(()=>{
+      const n = q(id);
+      n.classList.add('activated');
+      // connector line of NEXT node also activates
+      const next = q('tn'+(i+2));
+      if(next) next.classList.add('activated');
+    }, delays[i]);
+  });
+
+  // Detail cards appear
+  show(q('sdc1'), 1000);
+  show(q('sdc2'), 2200);
+  show(q('sdc3'), 3200);
+
+  // Retraining pulse after everything
+  show(q('retrainPulse'), 4200);
+
+  // "Resolved" tag
+  setTimeout(()=>{ q('s4resolved').style.opacity='1'; q('s4resolved').style.transition='opacity .4s'; }, 4000);
+
+  // cursor travels along timeline
+  moveCursor(250, 210, 600);
+  moveCursor(450, 210, 1200);
+  moveCursor(650, 210, 1800);
+  moveCursor(850, 210, 2400);
+  moveCursor(1050, 210, 3000);
+  moveCursor(1250, 210, 3600);
+}
+
+// ── INIT ──
+window.addEventListener('load', ()=>{
+  updateDots();
+  animateScene(0);
+});
+</script>
+</body>
+</html>
