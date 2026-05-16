@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scene 3 — Legal Ops Reviews</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background:#0F1923; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; }
+.frame { width:1280px; height:820px; display:flex; flex-direction:column; }
+.topbar { height:44px; background:#1A2535; border-bottom:1px solid rgba(255,255,255,.08); display:flex; align-items:center; padding:0 24px; gap:16px; flex-shrink:0; }
+.dot { width:12px; height:12px; border-radius:50%; }
+.badge { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; background:#00897B; color:#fff; border-radius:4px; padding:3px 10px; }
+.controls { height:52px; background:#1A2535; border-top:1px solid rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; gap:20px; flex-shrink:0; }
+.btn { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.7); border-radius:8px; padding:7px 20px; font-size:11px; font-weight:600; cursor:pointer; text-decoration:none; }
+.btn:hover { background:rgba(255,255,255,.14); }
+.btn-next { background:#00897B; border-color:#00695C; color:#fff; padding:7px 28px; font-size:12px; }
+.btn-next:hover { background:#00695C; }
+.s-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.2); }
+.s-dot.active { width:20px; border-radius:4px; background:#00897B; }
+.s-dot.done { background:rgba(0,137,123,.5); }
+.scene-title-bar { background:rgba(0,137,123,.15); border-bottom:1px solid rgba(0,137,123,.3); padding:6px 0; text-align:center; font-size:11px; font-weight:700; color:#4ADE80; letter-spacing:.08em; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="topbar">
+    <div style="display:flex;gap:6px;"><div class="dot" style="background:#FF5F57"></div><div class="dot" style="background:#FEBC2E"></div><div class="dot" style="background:#28C840"></div></div>
+    <div style="flex:1;text-align:center;font-size:11px;color:rgba(255,255,255,.35);font-family:monospace;">elevate.ai / intake-console · GlobalCorp NDA · Case 2 path</div>
+    <div class="badge">LIVE DEMO</div>
+  </div>
+  <div style="height:3px;background:rgba(255,255,255,.08);flex-shrink:0;"><div style="height:100%;background:#00897B;width:75%"></div></div>
+  <div class="scene-title-bar">SCENE 3 — LEGAL OPS REVIEWS &nbsp;·&nbsp; Triage queue → WHY it was flagged → accept or override agent counter-proposals</div>
+
+  <div style="flex:1;display:flex;flex-direction:column;background:#FAFBFD;overflow:hidden;">
+
+    <!-- Titlebar -->
+    <div style="height:32px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;padding:0 12px;gap:7px;flex-shrink:0;">
+      <div style="width:10px;height:10px;border-radius:50%;background:#FF5F57;"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;"></div>
+      <div style="width:10px;height:10px;border-radius:50%;background:#28C840;"></div>
+      <div style="flex:1;text-align:center;font-size:10px;font-weight:600;color:#5B6B82;">Legal Ops — Matter Triage Queue &amp; Review</div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div style="flex:1;display:flex;overflow:hidden;">
+
+      <!-- Left: triage queue -->
+      <div style="width:520px;flex-shrink:0;border-right:2px solid #E1E6EE;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="padding:10px 16px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;gap:8px;">
+          <div style="font-size:11px;font-weight:700;color:#1A2332;flex:1;">Triage Queue</div>
+          <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#B45309;">⚠ 1 flagged</div>
+        </div>
+        <!-- Table head -->
+        <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:5px 14px;gap:8px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5B6B82;">
+          <div>Matter</div><div>Type</div><div>Confidence</div><div>Status</div>
+        </div>
+        <!-- Row 1 -->
+        <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:9px 14px;gap:8px;border-bottom:1px solid #F2F4F7;align-items:center;background:#fff;">
+          <div style="font-size:10px;font-weight:700;color:#1A2332;">Vendor MSA — Acme</div>
+          <div style="font-size:9.5px;color:#5B6B82;">MSA</div>
+          <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:94%;background:#16A34A;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#16A34A;">94%</span></div>
+          <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#DCFCE7;color:#16A34A;text-align:center;">✓ Done</div>
+        </div>
+        <!-- Row 2 — highlighted -->
+        <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:9px 14px;gap:8px;border-bottom:1px solid #F2F4F7;align-items:center;background:#FFFBEB;border-left:3px solid #D97706;">
+          <div style="font-size:10px;font-weight:700;color:#B45309;">⚠ GlobalCorp NDA</div>
+          <div style="font-size:9.5px;color:#5B6B82;">NDA</div>
+          <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:34%;background:#D97706;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#D97706;">34%</span></div>
+          <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#FEF3C7;color:#B45309;text-align:center;">Review →</div>
+        </div>
+        <!-- Row 3 -->
+        <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:9px 14px;gap:8px;border-bottom:1px solid #F2F4F7;align-items:center;background:#fff;">
+          <div style="font-size:10px;font-weight:700;color:#1A2332;">SaaS License — TechCo</div>
+          <div style="font-size:9.5px;color:#5B6B82;">License</div>
+          <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:88%;background:#16A34A;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#16A34A;">88%</span></div>
+          <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#DCFCE7;color:#16A34A;text-align:center;">✓ Done</div>
+        </div>
+        <!-- WHY banner -->
+        <div style="margin:10px 14px;padding:10px 12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;display:flex;gap:8px;">
+          <div style="font-size:18px;">🤔</div>
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#B45309;margin-bottom:3px;">Why is GlobalCorp NDA flagged?</div>
+            <div style="font-size:10px;color:#92400E;line-height:1.5;">Confidence fell <strong>91% → 34%</strong> when redlines arrived. Two clauses are outside the corporate playbook — agent cannot auto-apply without breaching policy guardrails.</div>
+            <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;">
+              <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">term_clause: 10yr vs 3yr</span>
+              <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">ip_carveout: broad vs scoped</span>
+              <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">Counter-proposals ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: clause review -->
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="padding:9px 16px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <div style="font-size:11px;font-weight:700;color:#1A2332;flex:1;">GlobalCorp NDA · Agent brief — 2 clauses for review</div>
+          <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#B45309;">2 items pending</div>
+        </div>
+        <div style="flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+
+          <!-- Clause 1 -->
+          <div style="border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;">
+            <div style="padding:7px 12px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#374151;">Clause 1 — Confidentiality Term</div>
+              <div style="font-size:9px;color:#00897B;font-weight:600;">Agent recommends: reject &amp; counter</div>
+            </div>
+            <div style="padding:8px 12px;display:flex;gap:8px;">
+              <div style="flex:1;">
+                <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">GlobalCorp proposes</div>
+                <div style="background:#FEE2E2;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#DC2626;line-height:1.4;">Obligations survive for <strong>10 years</strong> after termination</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">Agent counter-position</div>
+                <div style="background:#DCFCE7;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#166534;line-height:1.4;">Obligations survive for <strong>3 years</strong> after termination</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:7px;padding:0 12px 10px;align-items:center;">
+              <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#16A34A;color:#fff;">✓ Accept counter</div>
+              <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#fff;color:#1A2332;border:1.5px solid #E1E6EE;">✎ Edit</div>
+              <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#FEE2E2;color:#DC2626;border:1.5px solid #FECACA;">✕ Override</div>
+              <span style="font-size:8.5px;color:#5B6B82;font-family:monospace;margin-left:auto;">Sourced: 18 prior NDAs via RAG</span>
+            </div>
+          </div>
+
+          <!-- Clause 2 -->
+          <div style="border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;">
+            <div style="padding:7px 12px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#374151;">Clause 2 — IP Carve-out</div>
+              <div style="font-size:9px;color:#00897B;font-weight:600;">Agent recommends: narrow the scope</div>
+            </div>
+            <div style="padding:8px 12px;display:flex;gap:8px;">
+              <div style="flex:1;">
+                <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">GlobalCorp proposes</div>
+                <div style="background:#FEE2E2;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#DC2626;line-height:1.4;">Excludes <strong>all pre-existing IP</strong> from confidentiality obligations</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">Agent counter-position</div>
+                <div style="background:#DCFCE7;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#166534;line-height:1.4;">Excludes pre-existing IP <strong>documented prior to NDA execution date</strong></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:7px;padding:0 12px 10px;align-items:center;">
+              <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#16A34A;color:#fff;">✓ Accept counter</div>
+              <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#fff;color:#1A2332;border:1.5px solid #E1E6EE;">✎ Edit</div>
+              <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#FEE2E2;color:#DC2626;border:1.5px solid #FECACA;">✕ Override</div>
+              <span style="font-size:8.5px;color:#5B6B82;font-family:monospace;margin-left:auto;">Sourced: 11 prior NDAs via RAG</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <a href="scene2.html" class="btn">← Back</a>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="s-dot done"></div><div class="s-dot done"></div><div class="s-dot active"></div><div class="s-dot"></div>
+    </div>
+    <a href="scene4.html" class="btn btn-next">Next Scene →</a>
+    <div style="font-size:10px;color:rgba(255,255,255,.35);font-family:monospace;">Scene 3 of 4</div>
+  </div>
+</div>
+</body>
+</html>

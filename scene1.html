@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scene 1 — The Email Lands</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background:#0F1923; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; }
+.frame { width:1280px; height:820px; display:flex; flex-direction:column; }
+.topbar { height:44px; background:#1A2535; border-bottom:1px solid rgba(255,255,255,.08); display:flex; align-items:center; padding:0 24px; gap:16px; flex-shrink:0; }
+.dots { display:flex; gap:6px; }
+.dot { width:12px; height:12px; border-radius:50%; }
+.url { flex:1; text-align:center; font-size:11px; color:rgba(255,255,255,.35); font-family:monospace; }
+.badge { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; background:#00897B; color:#fff; border-radius:4px; padding:3px 10px; }
+.progress { height:3px; background:rgba(255,255,255,.08); flex-shrink:0; }
+.progress-fill { height:100%; background:#00897B; width:25%; }
+.content { flex:1; display:flex; overflow:hidden; }
+.screen { flex:1; display:flex; flex-direction:column; background:#FAFBFD; }
+.titlebar { height:32px; background:#F0F2F5; border-bottom:1px solid #E1E6EE; display:flex; align-items:center; padding:0 12px; gap:7px; flex-shrink:0; }
+.tb-dot { width:10px; height:10px; border-radius:50%; }
+.tb-title { flex:1; text-align:center; font-size:10px; font-weight:600; color:#5B6B82; }
+.inbox { flex:1; display:flex; overflow:hidden; }
+.sidebar { width:180px; background:#F8F9FB; border-right:1px solid #E1E6EE; flex-shrink:0; }
+.s-header { padding:10px 14px; border-bottom:1px solid #E1E6EE; font-size:11px; font-weight:700; color:#1A2332; }
+.s-folder { padding:8px 14px; font-size:10.5px; color:#5B6B82; display:flex; justify-content:space-between; }
+.s-folder.active { background:#DBEAFE; color:#2563EB; font-weight:600; }
+.f-count { font-size:9px; font-weight:700; background:#2563EB; color:#fff; border-radius:10px; padding:1px 6px; }
+.email-list { width:280px; border-right:1px solid #E1E6EE; }
+.email-row { padding:10px 14px; background:#DBEAFE; border-bottom:1px solid #F4F5F7; position:relative; }
+.unread { position:absolute; left:4px; top:50%; transform:translateY(-50%); width:5px; height:5px; border-radius:50%; background:#2563EB; }
+.er-from { font-size:10px; font-weight:700; color:#1A2332; display:flex; justify-content:space-between; margin-bottom:2px; }
+.er-subj { font-size:10px; font-weight:600; color:#374151; margin-bottom:1px; }
+.er-prev { font-size:9.5px; color:#5B6B82; }
+.email-detail { flex:1; padding:24px 28px; }
+.ed-from { font-size:12px; font-weight:700; color:#1A2332; margin-bottom:4px; }
+.ed-subj { font-size:18px; font-weight:700; color:#1A2332; margin-bottom:12px; }
+.ed-meta { font-size:10.5px; color:#5B6B82; margin-bottom:20px; }
+.ed-body { font-size:13px; color:#374151; line-height:1.8; }
+.controls { height:52px; background:#1A2535; border-top:1px solid rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; gap:20px; flex-shrink:0; }
+.btn { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.5); border-radius:8px; padding:7px 20px; font-size:11px; font-weight:600; cursor:default; text-decoration:none; font-family:inherit; }
+.btn-next { background:#00897B; border-color:#00695C; color:#fff; cursor:pointer; padding:7px 28px; font-size:12px; }
+.btn-next:hover { background:#00695C; }
+.scene-dots { display:flex; gap:8px; align-items:center; }
+.s-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.2); }
+.s-dot.active { width:20px; border-radius:4px; background:#00897B; }
+.s-dot.done { background:rgba(0,137,123,.5); }
+.scene-info { font-size:10px; color:rgba(255,255,255,.35); font-family:monospace; }
+.scene-title { position:absolute; top:54px; left:50%; transform:translateX(-50%); background:rgba(0,137,123,.9); color:#fff; font-size:11px; font-weight:700; padding:4px 16px; border-radius:20px; letter-spacing:.08em; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="topbar">
+    <div class="dots"><div class="dot" style="background:#FF5F57"></div><div class="dot" style="background:#FEBC2E"></div><div class="dot" style="background:#28C840"></div></div>
+    <div class="url">elevate.ai / intake-console · GlobalCorp NDA · Case 2 path</div>
+    <div class="badge">LIVE DEMO</div>
+  </div>
+  <div class="progress"><div class="progress-fill"></div></div>
+  <div class="content" style="position:relative;">
+    <div class="scene-title">Scene 1 — The email lands</div>
+    <div class="screen">
+      <div class="titlebar">
+        <div class="tb-dot" style="background:#FF5F57"></div><div class="tb-dot" style="background:#FEBC2E"></div><div class="tb-dot" style="background:#28C840"></div>
+        <div class="tb-title">legal@elevate.com — Shared Inbox</div>
+      </div>
+      <div class="inbox">
+        <div class="sidebar">
+          <div class="s-header">📬 Inbox</div>
+          <div class="s-folder active">All matters <span class="f-count">1</span></div>
+          <div class="s-folder">NDAs</div>
+          <div class="s-folder">Vendor contracts</div>
+          <div class="s-folder">Compliance</div>
+          <div class="s-folder">Escalated</div>
+        </div>
+        <div class="email-list">
+          <div class="email-row">
+            <div class="unread"></div>
+            <div class="er-from">Alex Chen <span style="color:#8E9CB3;font-weight:400">09:14</span></div>
+            <div class="er-subj">NDA needed — GlobalCorp</div>
+            <div class="er-prev">"Need an NDA for GlobalCorp ASAP..."</div>
+          </div>
+        </div>
+        <div class="email-detail">
+          <div class="ed-from">👤 Alex Chen &lt;alex.chen@elevate.com&gt;</div>
+          <div class="ed-subj">NDA needed — GlobalCorp</div>
+          <div class="ed-meta">To: legal@elevate.com · 09:14 · Today</div>
+          <div class="ed-body">
+            Hi legal team,<br><br>
+            We have a new prospect — <strong>GlobalCorp</strong> — and we're meeting them tomorrow. I need a standard NDA sent to their counsel today.<br><br>
+            Can you handle this?<br><br>
+            Thanks,<br>Alex
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <span class="btn" style="opacity:.3">← Back</span>
+    <div class="scene-dots">
+      <div class="s-dot active"></div>
+      <div class="s-dot"></div>
+      <div class="s-dot"></div>
+      <div class="s-dot"></div>
+    </div>
+    <a href="scene2.html" class="btn btn-next">Next Scene →</a>
+    <div class="scene-info">Scene 1 of 4</div>
+  </div>
+</div>
+</body>
+</html>
