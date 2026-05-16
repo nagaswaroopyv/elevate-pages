@@ -2,62 +2,107 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Elevate Demo</title>
+<title>Elevate AI — Live Demo</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family: system-ui, -apple-system, sans-serif; background:#0F1923; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; }
-.frame { width:1280px; height:820px; display:flex; flex-direction:column; }
-.topbar { height:44px; background:#1A2535; border-bottom:1px solid rgba(255,255,255,.08); display:flex; align-items:center; padding:0 24px; gap:16px; flex-shrink:0; }
-.dots { display:flex; gap:6px; }
-.dot { width:12px; height:12px; border-radius:50%; }
-.url { flex:1; text-align:center; font-size:11px; color:rgba(255,255,255,.35); font-family:monospace; }
-.badge { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; background:#00897B; color:#fff; border-radius:4px; padding:3px 10px; }
-.progress { height:3px; background:rgba(255,255,255,.08); flex-shrink:0; }
-.controls { height:52px; background:#1A2535; border-top:1px solid rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; gap:20px; flex-shrink:0; }
-.btn { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.7); border-radius:8px; padding:7px 20px; font-size:11px; font-weight:600; cursor:pointer; text-decoration:none; font-family:inherit; border:none; }
-.btn:hover { background:rgba(255,255,255,.14); }
-.btn-next { background:#00897B; border:1px solid #00695C; color:#fff; padding:7px 28px; font-size:12px; cursor:pointer; }
-.btn-next:hover { background:#00695C; }
-.btn-disabled { opacity:.3; cursor:default; pointer-events:none; }
-.s-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.2); transition:all .3s; }
-.s-dot.active { width:20px; border-radius:4px; background:#00897B; }
-.s-dot.done { background:rgba(0,137,123,.5); }
-.scene-info { font-size:10px; color:rgba(255,255,255,.35); font-family:monospace; }
-.scene-title-bar { background:rgba(0,137,123,.15); border-bottom:1px solid rgba(0,137,123,.3); padding:6px 0; text-align:center; font-size:11px; font-weight:700; color:#4ADE80; letter-spacing:.08em; flex-shrink:0; }
-
-/* Scene container */
-.scene { display:none; flex:1; flex-direction:column; overflow:hidden; }
-.scene.active { display:flex; }
-
-/* Scene 1 specifics */
-.screen { flex:1; display:flex; flex-direction:column; background:#FAFBFD; }
-.titlebar { height:32px; background:#F0F2F5; border-bottom:1px solid #E1E6EE; display:flex; align-items:center; padding:0 12px; gap:7px; flex-shrink:0; }
-.tb-dot { width:10px; height:10px; border-radius:50%; }
-.tb-title { flex:1; text-align:center; font-size:10px; font-weight:600; color:#5B6B82; }
-.inbox { flex:1; display:flex; overflow:hidden; }
-.sidebar { width:180px; background:#F8F9FB; border-right:1px solid #E1E6EE; flex-shrink:0; }
-.s-header { padding:10px 14px; border-bottom:1px solid #E1E6EE; font-size:11px; font-weight:700; color:#1A2332; }
-.s-folder { padding:8px 14px; font-size:10.5px; color:#5B6B82; display:flex; justify-content:space-between; }
-.s-folder.active { background:#DBEAFE; color:#2563EB; font-weight:600; }
-.f-count { font-size:9px; font-weight:700; background:#2563EB; color:#fff; border-radius:10px; padding:1px 6px; }
-.email-list { width:280px; border-right:1px solid #E1E6EE; }
-.email-row { padding:10px 14px; background:#DBEAFE; border-bottom:1px solid #F4F5F7; position:relative; }
-.unread { position:absolute; left:4px; top:50%; transform:translateY(-50%); width:5px; height:5px; border-radius:50%; background:#2563EB; }
-.er-from { font-size:10px; font-weight:700; color:#1A2332; display:flex; justify-content:space-between; margin-bottom:2px; }
-.er-subj { font-size:10px; font-weight:600; color:#374151; margin-bottom:1px; }
-.er-prev { font-size:9.5px; color:#5B6B82; }
-.email-detail { flex:1; padding:24px 28px; }
-.ed-from { font-size:12px; font-weight:700; color:#1A2332; margin-bottom:4px; }
-.ed-subj { font-size:18px; font-weight:700; color:#1A2332; margin-bottom:12px; }
-.ed-meta { font-size:10.5px; color:#5B6B82; margin-bottom:20px; }
-.ed-body { font-size:13px; color:#374151; line-height:1.8; }
-.scene-title-float { position:absolute; top:54px; left:50%; transform:translateX(-50%); background:rgba(0,137,123,.9); color:#fff; font-size:11px; font-weight:700; padding:4px 16px; border-radius:20px; letter-spacing:.08em; white-space:nowrap; }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0F1923;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;}
+.frame{width:1280px;height:820px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6);}
+.topbar{height:44px;background:#1A2535;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0;}
+.dots{display:flex;gap:6px;}
+.dot{width:12px;height:12px;border-radius:50%;}
+.url{flex:1;text-align:center;font-size:11px;color:rgba(255,255,255,.35);font-family:monospace;}
+.badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:#00897B;color:#fff;border-radius:4px;padding:3px 10px;}
+.progress{height:3px;background:rgba(255,255,255,.08);flex-shrink:0;}
+.progress-fill{height:100%;background:#00897B;transition:width .5s ease;}
+.controls{height:52px;background:#1A2535;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:20px;flex-shrink:0;}
+.btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);border-radius:8px;padding:7px 20px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.14);}
+.btn:disabled{opacity:.3;cursor:default;}
+.btn-next{background:#00897B;border-color:#00695C;color:#fff;padding:7px 28px;font-size:12px;}
+.btn-next:hover:not(:disabled){background:#00695C;}
+.btn-next:disabled{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);}
+.sdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;cursor:pointer;}
+.sdot.active{width:20px;border-radius:4px;background:#00897B;}
+.sdot.done{background:rgba(0,137,123,.5);}
+.scene-label{font-size:10px;color:rgba(255,255,255,.35);font-family:monospace;}
+.scene-wrap{flex:1;overflow:hidden;position:relative;}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s;}
+.scene.active{opacity:1;pointer-events:auto;}
+.scene-title-bar{background:rgba(0,137,123,.15);border-bottom:1px solid rgba(0,137,123,.3);padding:6px 0;text-align:center;font-size:11px;font-weight:700;color:#4ADE80;letter-spacing:.08em;flex-shrink:0;}
+/* shared inner chrome */
+.win-bar{height:32px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;padding:0 12px;gap:7px;flex-shrink:0;}
+.wdot{width:10px;height:10px;border-radius:50%;}
+.win-title{flex:1;text-align:center;font-size:10px;font-weight:600;color:#5B6B82;}
+/* scene 1 */
+#s1 .inbox{flex:1;display:flex;overflow:hidden;}
+#s1 .sidebar{width:180px;background:#F8F9FB;border-right:1px solid #E1E6EE;flex-shrink:0;}
+#s1 .s-hdr{padding:10px 14px;border-bottom:1px solid #E1E6EE;font-size:11px;font-weight:700;color:#1A2332;}
+#s1 .folder{padding:8px 14px;font-size:10.5px;color:#5B6B82;display:flex;justify-content:space-between;}
+#s1 .folder.on{background:#DBEAFE;color:#2563EB;font-weight:600;}
+#s1 .fcount{font-size:9px;font-weight:700;background:#2563EB;color:#fff;border-radius:10px;padding:1px 6px;}
+#s1 .elist{width:280px;border-right:1px solid #E1E6EE;}
+#s1 .erow{padding:10px 14px;background:#DBEAFE;border-bottom:1px solid #F4F5F7;position:relative;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;}
+#s1 .erow.show{opacity:1;transform:none;}
+#s1 .unread{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:#2563EB;}
+#s1 .efrom{font-size:10px;font-weight:700;color:#1A2332;display:flex;justify-content:space-between;margin-bottom:2px;}
+#s1 .esubj{font-size:10px;font-weight:600;color:#374151;margin-bottom:1px;}
+#s1 .eprev{font-size:9.5px;color:#5B6B82;}
+#s1 .edetail{flex:1;padding:24px 28px;opacity:0;transition:opacity .4s;}
+#s1 .edetail.show{opacity:1;}
+#s1 .dn{font-size:12px;font-weight:700;color:#1A2332;margin-bottom:4px;}
+#s1 .ds{font-size:18px;font-weight:700;color:#1A2332;margin-bottom:12px;}
+#s1 .dm{font-size:10.5px;color:#5B6B82;margin-bottom:20px;}
+#s1 .db{font-size:13px;color:#374151;line-height:1.8;min-height:140px;}
+.cursor{display:inline-block;width:2px;height:1em;background:#00897B;vertical-align:text-bottom;animation:blink .7s steps(1) infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+/* scene 2 */
+#s2 .left{width:400px;flex-shrink:0;border-right:2px solid #E1E6EE;display:flex;flex-direction:column;background:#FAFBFD;}
+#s2 .left-hdr{padding:12px 16px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;}
+#s2 .left-body{flex:1;padding:16px;font-size:12px;color:#374151;line-height:1.8;}
+#s2 .term{flex:1;background:#0D1117;display:flex;flex-direction:column;}
+#s2 .term-bar{height:30px;background:#161B22;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;}
+#s2 .term-body{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:0;overflow:hidden;}
+#s2 .conf-hero{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+#s2 .conf-num{font-size:56px;font-weight:800;line-height:1;transition:color .5s;}
+#s2 .conf-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;align-self:center;}
+#s2 .conf-bar{height:100%;border-radius:4px;transition:width .1s,background .5s;}
+#s2 .log-line{font-family:monospace;font-size:10.5px;line-height:1.8;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;}
+#s2 .log-line.show{opacity:1;transform:none;}
+#s2 .alert{margin-top:12px;padding:10px 14px;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.3);border-radius:6px;display:flex;gap:10px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;}
+#s2 .alert.show{opacity:1;transform:none;}
+/* scene 3 */
+#s3-inner{flex:1;display:flex;flex-direction:column;background:#FAFBFD;overflow:hidden;}
+#s3 .tbl-hdr{display:grid;grid-template-columns:160px 100px 1fr 90px;padding:5px 14px;gap:8px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5B6B82;}
+#s3 .trow{display:grid;grid-template-columns:160px 100px 1fr 90px;padding:9px 14px;gap:8px;border-bottom:1px solid #F2F4F7;align-items:center;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;}
+#s3 .trow.show{opacity:1;transform:none;}
+#s3 .trow.flag{background:#FFFBEB;border-left:3px solid #D97706;cursor:pointer;}
+#s3 .trow.flag:hover{background:#FEF3C7;}
+#s3 .why{margin:10px 14px;padding:10px 12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;display:flex;gap:8px;opacity:0;transition:opacity .4s;}
+#s3 .why.show{opacity:1;}
+#s3 .hint{padding:4px 14px;font-size:10px;color:#5B6B82;opacity:0;transition:opacity .3s;}
+#s3 .hint.show{opacity:1;}
+/* clause panel */
+#clause-panel{position:absolute;inset:0;background:#FAFBFD;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s;}
+#clause-panel.open{opacity:1;pointer-events:auto;}
+.clause-card{border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;transition:border-color .3s;}
+.clause-card.done{border-color:#16A34A;}
+/* scene 4 */
+#s4-inner{flex:1;display:flex;flex-direction:column;background:#FAFBFD;overflow:hidden;}
+.tl-node{display:flex;flex-direction:column;align-items:center;flex:1;}
+.tl-node .circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #E1E6EE;background:#fff;transition:border-color .4s,background .4s,transform .3s;z-index:1;}
+.tl-node.lit .circle{transform:scale(1.08);}
+.tl-seg{flex:1;height:2px;background:#E1E6EE;align-self:center;margin-bottom:30px;transition:background .4s;}
+.detail-card{border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;}
+.detail-card.show{opacity:1;transform:none;}
+.pulse{padding:10px 14px;background:linear-gradient(135deg,#EFF6FF,#EDE9FE);border:1px solid #C7D2FE;border-radius:8px;display:flex;align-items:center;gap:12px;flex-shrink:0;opacity:0;transition:opacity .4s;}
+.pulse.show{opacity:1;}
+hl{background:#FEF3C7;color:#B45309;border-radius:3px;padding:1px 5px;font-weight:600;}
 </style>
 </head>
 <body>
 <div class="frame">
 
-  <!-- Shared topbar -->
+  <!-- topbar -->
   <div class="topbar">
     <div class="dots">
       <div class="dot" style="background:#FF5F57"></div>
@@ -68,101 +113,80 @@ body { font-family: system-ui, -apple-system, sans-serif; background:#0F1923; di
     <div class="badge">LIVE DEMO</div>
   </div>
 
-  <!-- Progress bar -->
-  <div class="progress">
-    <div id="progress-fill" style="height:100%;background:#00897B;width:25%;transition:width .4s;"></div>
-  </div>
+  <div class="progress"><div class="progress-fill" id="prog" style="width:25%"></div></div>
 
-  <!-- ───── SCENE 1 ───── -->
-  <div class="scene active" id="scene-1" style="position:relative;">
-    <div class="scene-title-float">Scene 1 — The email lands</div>
-    <div class="screen">
-      <div class="titlebar">
-        <div class="tb-dot" style="background:#FF5F57"></div>
-        <div class="tb-dot" style="background:#FEBC2E"></div>
-        <div class="tb-dot" style="background:#28C840"></div>
-        <div class="tb-title">legal@elevate.com — Shared Inbox</div>
+  <!-- scenes -->
+  <div class="scene-wrap">
+
+    <!-- SCENE 1 -->
+    <div class="scene active" id="s1" style="background:#FAFBFD;">
+      <div class="win-bar">
+        <div class="wdot" style="background:#FF5F57"></div>
+        <div class="wdot" style="background:#FEBC2E"></div>
+        <div class="wdot" style="background:#28C840"></div>
+        <div class="win-title">legal@elevate.com — Shared Inbox</div>
       </div>
       <div class="inbox">
         <div class="sidebar">
-          <div class="s-header">📬 Inbox</div>
-          <div class="s-folder active">All matters <span class="f-count">1</span></div>
-          <div class="s-folder">NDAs</div>
-          <div class="s-folder">Vendor contracts</div>
-          <div class="s-folder">Compliance</div>
-          <div class="s-folder">Escalated</div>
+          <div class="s-hdr">📬 Inbox</div>
+          <div class="folder on">All matters <span class="fcount">1</span></div>
+          <div class="folder">NDAs</div>
+          <div class="folder">Vendor contracts</div>
+          <div class="folder">Compliance</div>
+          <div class="folder">Escalated</div>
         </div>
-        <div class="email-list">
-          <div class="email-row">
+        <div class="elist">
+          <div class="erow" id="s1-erow">
             <div class="unread"></div>
-            <div class="er-from">Alex Chen <span style="color:#8E9CB3;font-weight:400">09:14</span></div>
-            <div class="er-subj">NDA needed — GlobalCorp</div>
-            <div class="er-prev">"Need an NDA for GlobalCorp ASAP..."</div>
+            <div class="efrom">Alex Chen <span style="color:#8E9CB3;font-weight:400">09:14</span></div>
+            <div class="esubj">NDA needed — GlobalCorp</div>
+            <div class="eprev">"Need an NDA for GlobalCorp ASAP..."</div>
           </div>
         </div>
-        <div class="email-detail">
-          <div class="ed-from">👤 Alex Chen &lt;alex.chen@elevate.com&gt;</div>
-          <div class="ed-subj">NDA needed — GlobalCorp</div>
-          <div class="ed-meta">To: legal@elevate.com · 09:14 · Today</div>
-          <div class="ed-body">
-            Hi legal team,<br><br>
-            We have a new prospect — <strong>GlobalCorp</strong> — and we're meeting them tomorrow. I need a standard NDA sent to their counsel today.<br><br>
-            Can you handle this?<br><br>
-            Thanks,<br>Alex
-          </div>
+        <div class="edetail" id="s1-detail">
+          <div class="dn">👤 Alex Chen &lt;alex.chen@elevate.com&gt;</div>
+          <div class="ds">NDA needed — GlobalCorp</div>
+          <div class="dm">To: legal@elevate.com · 09:14 · Today</div>
+          <div class="db" id="s1-body"></div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ───── SCENE 2 ───── -->
-  <div class="scene" id="scene-2">
-    <div class="scene-title-bar">SCENE 2 — THE AGENT READS IT &nbsp;·&nbsp; Intake agent processes the request, sends NDA, gets redlines back, confidence drops 91% → 34%</div>
-    <div style="flex:1;display:flex;overflow:hidden;">
-      <!-- Left: email -->
-      <div style="width:380px;flex-shrink:0;border-right:2px solid #E1E6EE;display:flex;flex-direction:column;background:#FAFBFD;">
-        <div style="padding:12px 16px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;flex-shrink:0;">
+    <!-- SCENE 2 -->
+    <div class="scene" id="s2" style="display:flex;flex-direction:row;">
+      <div class="left">
+        <div class="left-hdr">
           <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#5B6B82;margin-bottom:4px;">Inbound — legal@elevate.com · 09:14</div>
           <div style="font-size:12px;font-weight:700;color:#1A2332;">👤 Alex Chen</div>
           <div style="font-size:11px;font-weight:600;color:#374151;">NDA needed — GlobalCorp</div>
         </div>
-        <div style="flex:1;padding:16px;font-size:12px;color:#374151;line-height:1.8;">
+        <div class="left-body">
           Hi legal team,<br><br>
-          We have a new prospect — <span style="background:#FEF3C7;color:#B45309;border-radius:3px;padding:1px 5px;font-weight:600;">GlobalCorp</span> — and we're meeting them tomorrow. I need a <span style="background:#FEF3C7;color:#B45309;border-radius:3px;padding:1px 5px;font-weight:600;">standard NDA</span> sent to their counsel today.<br><br>
+          We have a new prospect — <hl>GlobalCorp</hl> — and we're meeting them tomorrow. I need a <hl>standard NDA</hl> sent to their counsel today.<br><br>
           Can you handle this?<br><br>
           Thanks,<br>Alex
         </div>
       </div>
-      <!-- Right: terminal -->
-      <div style="flex:1;background:#0D1117;display:flex;flex-direction:column;overflow:hidden;">
-        <div style="height:30px;background:#161B22;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
-          <div style="width:9px;height:9px;border-radius:50%;background:#FF5F57;"></div>
-          <div style="width:9px;height:9px;border-radius:50%;background:#FEBC2E;"></div>
-          <div style="width:9px;height:9px;border-radius:50%;background:#28C840;"></div>
+      <div class="term">
+        <div class="term-bar">
+          <div class="dot" style="width:9px;height:9px;background:#FF5F57;"></div>
+          <div class="dot" style="width:9px;height:9px;background:#FEBC2E;"></div>
+          <div class="dot" style="width:9px;height:9px;background:#28C840;"></div>
           <span style="font-size:9.5px;color:rgba(255,255,255,.3);font-family:monospace;margin-left:4px;">intake_agent · GlobalCorp NDA · pid 4821</span>
         </div>
-        <div style="flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:0;overflow:hidden;">
-          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <div class="term-body">
+          <div class="conf-hero">
             <div>
               <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;">Agent Confidence</div>
-              <div style="font-size:56px;font-weight:800;color:#F87171;line-height:1;">34%</div>
-              <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:2px;">↓ dropped from 91% when redlines arrived</div>
+              <div class="conf-num" id="conf-num" style="color:#4ADE80;">0%</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:2px;" id="conf-sub"></div>
             </div>
-            <div style="flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;align-self:center;">
-              <div style="height:100%;width:34%;background:#F87171;border-radius:4px;"></div>
+            <div class="conf-bar-wrap">
+              <div class="conf-bar" id="conf-bar" style="width:0%;background:#4ADE80;"></div>
             </div>
           </div>
-          <div style="font-family:monospace;font-size:10.5px;line-height:1.8;display:flex;flex-direction:column;gap:0;">
-            <div><span style="color:rgba(255,255,255,.25);">09:14:03  </span><span style="color:#4ADE80;">✓  classify_matter()  →  nda:standard | counterparty: GlobalCorp</span></div>
-            <div><span style="color:rgba(255,255,255,.25);">09:14:04  </span><span style="color:#4ADE80;">✓  conflicts_check(GlobalCorp)  →  clear (0 hits)</span></div>
-            <div><span style="color:rgba(255,255,255,.25);">09:14:05  </span><span style="color:#4ADE80;">✓  kyc_verify(GlobalCorp)  →  passed</span></div>
-            <div><span style="color:rgba(255,255,255,.25);">09:14:06  </span><span style="color:#7DD3FC;">✓  send_nda(template="standard_v4")  →  DocuSign link sent</span></div>
-            <div style="margin-top:10px;"><span style="color:rgba(255,255,255,.25);">10:47:21  </span><span style="color:#FBBF24;">⚠  redlines_received()  →  2 clauses OUTSIDE playbook</span></div>
-            <div><span style="color:rgba(255,255,255,.25);">10:47:21  </span><span style="color:#FBBF24;">⚠  term_clause   10 yr  vs playbook 3 yr</span></div>
-            <div><span style="color:rgba(255,255,255,.25);">10:47:21  </span><span style="color:#FBBF24;">⚠  ip_carveout   broad exclusion  vs scoped exclusion</span></div>
-            <div><span style="color:rgba(255,255,255,.25);">10:47:22  </span><span style="color:#F87171;">✗  recalculate_confidence()  →  91% → 34%  GATE TRIPPED</span></div>
-          </div>
-          <div style="margin-top:12px;padding:10px 14px;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.3);border-radius:6px;display:flex;gap:10px;">
+          <div id="logs"></div>
+          <div class="alert" id="s2-alert">
             <span style="font-size:16px;">🚨</span>
             <div>
               <div style="font-size:11px;font-weight:700;color:#F87171;margin-bottom:3px;">Cannot act autonomously — escalating to Legal Ops</div>
@@ -172,107 +196,91 @@ body { font-family: system-ui, -apple-system, sans-serif; background:#0F1923; di
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ───── SCENE 3 ───── -->
-  <div class="scene" id="scene-3">
-    <div class="scene-title-bar">SCENE 3 — LEGAL OPS REVIEWS &nbsp;·&nbsp; Triage queue → WHY it was flagged → accept or override agent counter-proposals</div>
-    <div style="flex:1;display:flex;flex-direction:column;background:#FAFBFD;overflow:hidden;">
-      <div style="height:32px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;padding:0 12px;gap:7px;flex-shrink:0;">
-        <div style="width:10px;height:10px;border-radius:50%;background:#FF5F57;"></div>
-        <div style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;"></div>
-        <div style="width:10px;height:10px;border-radius:50%;background:#28C840;"></div>
-        <div style="flex:1;text-align:center;font-size:10px;font-weight:600;color:#5B6B82;">Legal Ops — Matter Triage Queue &amp; Review</div>
-      </div>
-      <div style="flex:1;display:flex;overflow:hidden;">
-        <!-- Left: triage queue -->
-        <div style="width:520px;flex-shrink:0;border-right:2px solid #E1E6EE;display:flex;flex-direction:column;overflow:hidden;">
-          <div style="padding:10px 16px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;gap:8px;">
-            <div style="font-size:11px;font-weight:700;color:#1A2332;flex:1;">Triage Queue</div>
-            <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#B45309;">⚠ 1 flagged</div>
-          </div>
-          <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:5px 14px;gap:8px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5B6B82;">
-            <div>Matter</div><div>Type</div><div>Confidence</div><div>Status</div>
-          </div>
-          <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:9px 14px;gap:8px;border-bottom:1px solid #F2F4F7;align-items:center;background:#fff;">
-            <div style="font-size:10px;font-weight:700;color:#1A2332;">Vendor MSA — Acme</div>
-            <div style="font-size:9.5px;color:#5B6B82;">MSA</div>
-            <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:94%;background:#16A34A;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#16A34A;">94%</span></div>
-            <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#DCFCE7;color:#16A34A;text-align:center;">✓ Done</div>
-          </div>
-          <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:9px 14px;gap:8px;border-bottom:1px solid #F2F4F7;align-items:center;background:#FFFBEB;border-left:3px solid #D97706;">
-            <div style="font-size:10px;font-weight:700;color:#B45309;">⚠ GlobalCorp NDA</div>
-            <div style="font-size:9.5px;color:#5B6B82;">NDA</div>
-            <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:34%;background:#D97706;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#D97706;">34%</span></div>
-            <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#FEF3C7;color:#B45309;text-align:center;">Review →</div>
-          </div>
-          <div style="display:grid;grid-template-columns:160px 100px 1fr 90px;padding:9px 14px;gap:8px;border-bottom:1px solid #F2F4F7;align-items:center;background:#fff;">
-            <div style="font-size:10px;font-weight:700;color:#1A2332;">SaaS License — TechCo</div>
-            <div style="font-size:9.5px;color:#5B6B82;">License</div>
-            <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:88%;background:#16A34A;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#16A34A;">88%</span></div>
-            <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#DCFCE7;color:#16A34A;text-align:center;">✓ Done</div>
-          </div>
-          <div style="margin:10px 14px;padding:10px 12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;display:flex;gap:8px;">
-            <div style="font-size:18px;">🤔</div>
-            <div>
-              <div style="font-size:11px;font-weight:800;color:#B45309;margin-bottom:3px;">Why is GlobalCorp NDA flagged?</div>
-              <div style="font-size:10px;color:#92400E;line-height:1.5;">Confidence fell <strong>91% → 34%</strong> when redlines arrived. Two clauses are outside the corporate playbook — agent cannot auto-apply without breaching policy guardrails.</div>
-              <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;">
-                <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">term_clause: 10yr vs 3yr</span>
-                <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">ip_carveout: broad vs scoped</span>
-                <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">Counter-proposals ready</span>
-              </div>
+    <!-- SCENE 3 -->
+    <div class="scene" id="s3">
+      <div class="scene-title-bar">SCENE 3 — LEGAL OPS REVIEWS &nbsp;·&nbsp; Triage queue → WHY it was flagged → accept or override agent counter-proposals</div>
+      <div id="s3-inner">
+        <div class="win-bar">
+          <div class="wdot" style="background:#FF5F57"></div>
+          <div class="wdot" style="background:#FEBC2E"></div>
+          <div class="wdot" style="background:#28C840"></div>
+          <div class="win-title">Legal Ops — Matter Triage Queue &amp; Review</div>
+        </div>
+        <div style="padding:10px 16px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;gap:8px;">
+          <div style="font-size:11px;font-weight:700;color:#1A2332;flex:1;">Triage Queue</div>
+          <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#B45309;">⚠ 1 flagged</div>
+        </div>
+        <div class="tbl-hdr"><div>Matter</div><div>Type</div><div>Confidence</div><div>Status</div></div>
+        <div class="trow" id="tr1">
+          <div style="font-size:10px;font-weight:700;color:#1A2332;">Vendor MSA — Acme</div>
+          <div style="font-size:9.5px;color:#5B6B82;">MSA</div>
+          <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:94%;background:#16A34A;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#16A34A;">94%</span></div>
+          <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#DCFCE7;color:#16A34A;text-align:center;">✓ Done</div>
+        </div>
+        <div class="trow flag" id="tr2" onclick="openClauses()">
+          <div style="font-size:10px;font-weight:700;color:#B45309;">⚠ GlobalCorp NDA</div>
+          <div style="font-size:9.5px;color:#5B6B82;">NDA</div>
+          <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:34%;background:#D97706;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#D97706;">34%</span></div>
+          <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#FEF3C7;color:#B45309;text-align:center;">Review →</div>
+        </div>
+        <div class="trow" id="tr3">
+          <div style="font-size:10px;font-weight:700;color:#1A2332;">SaaS License — TechCo</div>
+          <div style="font-size:9.5px;color:#5B6B82;">License</div>
+          <div style="display:flex;align-items:center;gap:5px;"><div style="flex:1;height:5px;background:#E1E6EE;border-radius:3px;overflow:hidden;"><div style="height:100%;width:88%;background:#16A34A;border-radius:3px;"></div></div><span style="font-size:9px;font-weight:700;color:#16A34A;">88%</span></div>
+          <div style="font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:#DCFCE7;color:#16A34A;text-align:center;">✓ Done</div>
+        </div>
+        <div class="why" id="s3-why">
+          <div style="font-size:18px;">🤔</div>
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#B45309;margin-bottom:3px;">Why is GlobalCorp NDA flagged?</div>
+            <div style="font-size:10px;color:#92400E;line-height:1.5;">Confidence fell <strong>91% → 34%</strong> when redlines arrived. Two clauses are outside the corporate playbook — agent cannot auto-apply without breaching policy guardrails.</div>
+            <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;">
+              <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">term_clause: 10yr vs 3yr</span>
+              <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">ip_carveout: broad vs scoped</span>
+              <span style="font-size:8.5px;font-weight:700;background:rgba(217,119,6,.12);color:#B45309;border-radius:3px;padding:2px 6px;">Counter-proposals ready</span>
             </div>
           </div>
         </div>
-        <!-- Right: clause review -->
-        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div class="hint" id="s3-hint">👆 Click the <strong style="color:#B45309;">GlobalCorp NDA</strong> row to review the agent brief</div>
+
+        <!-- clause panel overlay -->
+        <div id="clause-panel">
           <div style="padding:9px 16px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <button onclick="closeClauses()" style="font-size:10px;font-weight:600;color:#2563EB;background:none;border:none;cursor:pointer;font-family:inherit;">← Queue</button>
             <div style="font-size:11px;font-weight:700;color:#1A2332;flex:1;">GlobalCorp NDA · Agent brief — 2 clauses for review</div>
-            <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#B45309;">2 items pending</div>
+            <div id="pending-badge" style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#B45309;">2 items pending</div>
           </div>
           <div style="flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
-            <div style="border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;">
+            <div class="clause-card" id="cc1">
               <div style="padding:7px 12px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;justify-content:space-between;align-items:center;">
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#374151;">Clause 1 — Confidentiality Term</div>
                 <div style="font-size:9px;color:#00897B;font-weight:600;">Agent recommends: reject &amp; counter</div>
               </div>
               <div style="padding:8px 12px;display:flex;gap:8px;">
-                <div style="flex:1;">
-                  <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">GlobalCorp proposes</div>
-                  <div style="background:#FEE2E2;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#DC2626;line-height:1.4;">Obligations survive for <strong>10 years</strong> after termination</div>
-                </div>
-                <div style="flex:1;">
-                  <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">Agent counter-position</div>
-                  <div style="background:#DCFCE7;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#166534;line-height:1.4;">Obligations survive for <strong>3 years</strong> after termination</div>
-                </div>
+                <div style="flex:1;"><div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">GlobalCorp proposes</div><div style="background:#FEE2E2;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#DC2626;line-height:1.4;">Obligations survive for <strong>10 years</strong> after termination</div></div>
+                <div style="flex:1;"><div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">Agent counter-position</div><div style="background:#DCFCE7;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#166534;line-height:1.4;">Obligations survive for <strong>3 years</strong> after termination</div></div>
               </div>
-              <div style="display:flex;gap:7px;padding:0 12px 10px;align-items:center;">
-                <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#16A34A;color:#fff;">✓ Accept counter</div>
-                <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#fff;color:#1A2332;border:1.5px solid #E1E6EE;">✎ Edit</div>
-                <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#FEE2E2;color:#DC2626;border:1.5px solid #FECACA;">✕ Override</div>
+              <div id="cc1-actions" style="display:flex;gap:7px;padding:0 12px 10px;align-items:center;">
+                <button onclick="acceptClause(1)" style="font-size:10px;font-weight:700;border-radius:5px;border:none;padding:5px 14px;cursor:pointer;background:#16A34A;color:#fff;font-family:inherit;">✓ Accept counter</button>
+                <button style="font-size:10px;font-weight:700;border-radius:5px;border:1.5px solid #E1E6EE;padding:5px 14px;cursor:pointer;background:#fff;color:#1A2332;font-family:inherit;">✎ Edit</button>
+                <button style="font-size:10px;font-weight:700;border-radius:5px;border:1.5px solid #FECACA;padding:5px 14px;cursor:pointer;background:#FEE2E2;color:#DC2626;font-family:inherit;">✕ Override</button>
                 <span style="font-size:8.5px;color:#5B6B82;font-family:monospace;margin-left:auto;">Sourced: 18 prior NDAs via RAG</span>
               </div>
             </div>
-            <div style="border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;">
+            <div class="clause-card" id="cc2">
               <div style="padding:7px 12px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;justify-content:space-between;align-items:center;">
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#374151;">Clause 2 — IP Carve-out</div>
                 <div style="font-size:9px;color:#00897B;font-weight:600;">Agent recommends: narrow the scope</div>
               </div>
               <div style="padding:8px 12px;display:flex;gap:8px;">
-                <div style="flex:1;">
-                  <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">GlobalCorp proposes</div>
-                  <div style="background:#FEE2E2;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#DC2626;line-height:1.4;">Excludes <strong>all pre-existing IP</strong> from confidentiality obligations</div>
-                </div>
-                <div style="flex:1;">
-                  <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">Agent counter-position</div>
-                  <div style="background:#DCFCE7;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#166534;line-height:1.4;">Excludes pre-existing IP <strong>documented prior to NDA execution date</strong></div>
-                </div>
+                <div style="flex:1;"><div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">GlobalCorp proposes</div><div style="background:#FEE2E2;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#DC2626;line-height:1.4;">Excludes <strong>all pre-existing IP</strong> from confidentiality obligations</div></div>
+                <div style="flex:1;"><div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#5B6B82;margin-bottom:3px;">Agent counter-position</div><div style="background:#DCFCE7;border-radius:4px;padding:6px 10px;font-size:10.5px;color:#166534;line-height:1.4;">Excludes pre-existing IP <strong>documented prior to NDA execution date</strong></div></div>
               </div>
-              <div style="display:flex;gap:7px;padding:0 12px 10px;align-items:center;">
-                <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#16A34A;color:#fff;">✓ Accept counter</div>
-                <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#fff;color:#1A2332;border:1.5px solid #E1E6EE;">✎ Edit</div>
-                <div style="font-size:10px;font-weight:700;border-radius:5px;padding:5px 14px;background:#FEE2E2;color:#DC2626;border:1.5px solid #FECACA;">✕ Override</div>
+              <div id="cc2-actions" style="display:flex;gap:7px;padding:0 12px 10px;align-items:center;">
+                <button onclick="acceptClause(2)" style="font-size:10px;font-weight:700;border-radius:5px;border:none;padding:5px 14px;cursor:pointer;background:#16A34A;color:#fff;font-family:inherit;">✓ Accept counter</button>
+                <button style="font-size:10px;font-weight:700;border-radius:5px;border:1.5px solid #E1E6EE;padding:5px 14px;cursor:pointer;background:#fff;color:#1A2332;font-family:inherit;">✎ Edit</button>
+                <button style="font-size:10px;font-weight:700;border-radius:5px;border:1.5px solid #FECACA;padding:5px 14px;cursor:pointer;background:#FEE2E2;color:#DC2626;font-family:inherit;">✕ Override</button>
                 <span style="font-size:8.5px;color:#5B6B82;font-family:monospace;margin-left:auto;">Sourced: 11 prior NDAs via RAG</span>
               </div>
             </div>
@@ -280,164 +288,327 @@ body { font-family: system-ui, -apple-system, sans-serif; background:#0F1923; di
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ───── SCENE 4 ───── -->
-  <div class="scene" id="scene-4">
-    <div class="scene-title-bar">SCENE 4 — FULL AUDIT TRAIL &nbsp;·&nbsp; Every decision, every actor, learning loop triggered automatically</div>
-    <div style="flex:1;display:flex;flex-direction:column;background:#FAFBFD;overflow:hidden;">
-      <div style="height:32px;background:#F0F2F5;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;padding:0 12px;gap:7px;flex-shrink:0;">
-        <div style="width:10px;height:10px;border-radius:50%;background:#FF5F57;"></div>
-        <div style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;"></div>
-        <div style="width:10px;height:10px;border-radius:50%;background:#28C840;"></div>
-        <div style="flex:1;text-align:center;font-size:10px;font-weight:600;color:#5B6B82;">Audit Trail — GlobalCorp NDA · Full system log</div>
-      </div>
-      <div style="padding:10px 24px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;gap:12px;flex-shrink:0;">
-        <div style="font-size:12px;font-weight:700;color:#1A2332;flex:1;">Every decision. Every reason. Every actor. Fully traceable.</div>
-        <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;border:1px solid #E1E6EE;color:#5B6B82;background:#fff;">Case 2 — HITL path</div>
-        <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#DCFCE7;border:1px solid #16A34A;color:#16A34A;">✓ Resolved</div>
-      </div>
-      <!-- Timeline -->
-      <div style="padding:20px 40px 12px;display:flex;align-items:flex-start;flex-shrink:0;">
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;position:relative;">
-          <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #00897B;background:#E6F6F4;z-index:1;">📧</div>
-          <div style="font-size:9px;font-weight:700;color:#374151;margin-top:5px;text-align:center;line-height:1.3;">Email<br>received</div>
-          <div style="font-size:8px;color:#8E9CB3;font-family:monospace;margin-top:2px;">09:14:03</div>
+    <!-- SCENE 4 -->
+    <div class="scene" id="s4">
+      <div class="scene-title-bar">SCENE 4 — FULL AUDIT TRAIL &nbsp;·&nbsp; Every decision, every actor, learning loop triggered automatically</div>
+      <div id="s4-inner">
+        <div class="win-bar">
+          <div class="wdot" style="background:#FF5F57"></div>
+          <div class="wdot" style="background:#FEBC2E"></div>
+          <div class="wdot" style="background:#28C840"></div>
+          <div class="win-title">Audit Trail — GlobalCorp NDA · Full system log</div>
         </div>
-        <div style="flex:1;height:2px;background:#00897B;align-self:center;margin-bottom:28px;"></div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;position:relative;">
-          <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #00897B;background:#E6F6F4;z-index:1;">🔍</div>
-          <div style="font-size:9px;font-weight:700;color:#374151;margin-top:5px;text-align:center;line-height:1.3;">Classified<br>+ verified</div>
-          <div style="font-size:8px;color:#8E9CB3;font-family:monospace;margin-top:2px;">09:14:05</div>
+        <div style="padding:10px 24px;background:#F8F9FB;border-bottom:1px solid #E1E6EE;display:flex;align-items:center;gap:12px;flex-shrink:0;">
+          <div style="font-size:12px;font-weight:700;color:#1A2332;flex:1;">Every decision. Every reason. Every actor. Fully traceable.</div>
+          <div style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;border:1px solid #E1E6EE;color:#5B6B82;background:#fff;">Case 2 — HITL path</div>
+          <div id="resolved-badge" style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;background:#DCFCE7;border:1px solid #16A34A;color:#16A34A;opacity:0;transition:opacity .4s;">✓ Resolved</div>
         </div>
-        <div style="flex:1;height:2px;background:#00897B;align-self:center;margin-bottom:28px;"></div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #00897B;background:#E6F6F4;z-index:1;">📤</div>
-          <div style="font-size:9px;font-weight:700;color:#374151;margin-top:5px;text-align:center;line-height:1.3;">NDA sent<br>to counsel</div>
-          <div style="font-size:8px;color:#8E9CB3;font-family:monospace;margin-top:2px;">09:14:06</div>
-        </div>
-        <div style="flex:1;height:2px;background:#D97706;align-self:center;margin-bottom:28px;"></div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #D97706;background:#FEF3C7;z-index:1;">⚠️</div>
-          <div style="font-size:9px;font-weight:700;color:#374151;margin-top:5px;text-align:center;line-height:1.3;">Redlines<br>flagged</div>
-          <div style="font-size:8px;color:#8E9CB3;font-family:monospace;margin-top:2px;">10:47:21</div>
-        </div>
-        <div style="flex:1;height:2px;background:#7C3AED;align-self:center;margin-bottom:28px;"></div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #7C3AED;background:#EDE9FE;z-index:1;">👩‍⚖️</div>
-          <div style="font-size:9px;font-weight:700;color:#374151;margin-top:5px;text-align:center;line-height:1.3;">Legal Ops<br>review</div>
-          <div style="font-size:8px;color:#8E9CB3;font-family:monospace;margin-top:2px;">11:09:44</div>
-        </div>
-        <div style="flex:1;height:2px;background:#16A34A;align-self:center;margin-bottom:28px;"></div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #16A34A;background:#DCFCE7;z-index:1;">✅</div>
-          <div style="font-size:9px;font-weight:700;color:#374151;margin-top:5px;text-align:center;line-height:1.3;">NDA<br>signed</div>
-          <div style="font-size:8px;color:#8E9CB3;font-family:monospace;margin-top:2px;">11:21:00</div>
-        </div>
-        <div style="flex:1;height:2px;background:#2563EB;align-self:center;margin-bottom:28px;"></div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
-          <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #2563EB;background:#DBEAFE;z-index:1;">🧠</div>
-          <div style="font-size:9px;font-weight:700;color:#374151;margin-top:5px;text-align:center;line-height:1.3;">Training<br>signal</div>
-          <div style="font-size:8px;color:#8E9CB3;font-family:monospace;margin-top:2px;">11:21:01</div>
-        </div>
-      </div>
-      <!-- Detail cards -->
-      <div style="flex:1;padding:4px 24px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;">
-        <div style="border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;">
-          <div style="padding:6px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E1E6EE;background:#F8F9FB;">
-            <span style="font-size:12px;">🤖</span>
-            <span style="font-size:10px;font-weight:700;color:#1A2332;flex:1;">Agent classified, verified, sent standard NDA autonomously</span>
-            <span style="font-size:9px;font-family:monospace;color:#5B6B82;">09:14:03–06</span>
-            <span style="font-size:8.5px;font-weight:700;border-radius:3px;padding:2px 7px;background:#E6F6F4;color:#00897B;">Autonomous</span>
+        <!-- timeline -->
+        <div style="padding:20px 40px 12px;display:flex;align-items:flex-start;" id="tl"></div>
+        <!-- cards -->
+        <div style="flex:1;padding:4px 24px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;">
+          <div class="detail-card" id="dc1">
+            <div style="padding:6px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E1E6EE;background:#F8F9FB;">
+              <span style="font-size:12px;">🤖</span>
+              <span style="font-size:10px;font-weight:700;color:#1A2332;flex:1;">Agent classified, verified, sent standard NDA autonomously</span>
+              <span style="font-size:9px;font-family:monospace;color:#5B6B82;">09:14:03–06</span>
+              <span style="font-size:8.5px;font-weight:700;border-radius:3px;padding:2px 7px;background:#E6F6F4;color:#00897B;">Autonomous</span>
+            </div>
+            <div style="padding:7px 14px;font-size:10px;color:#374151;line-height:1.6;background:#FAFBFD;font-family:monospace;">classify → conflicts_check → kyc_verify → send_nda(template="standard_v4") · Confidence: 91% · all gates passed · no human needed</div>
           </div>
-          <div style="padding:7px 14px;font-size:10px;color:#374151;line-height:1.6;background:#FAFBFD;font-family:monospace;">classify → conflicts_check → kyc_verify → send_nda(template="standard_v4") &nbsp;·&nbsp; Confidence: 91% · all gates passed · no human needed</div>
-        </div>
-        <div style="border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;">
-          <div style="padding:6px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E1E6EE;background:#F8F9FB;">
-            <span style="font-size:12px;">⚠️</span>
-            <span style="font-size:10px;font-weight:700;color:#1A2332;flex:1;">Redlines returned — 2 clauses outside playbook · confidence dropped 91% → 34%</span>
-            <span style="font-size:9px;font-family:monospace;color:#5B6B82;">10:47:21</span>
-            <span style="font-size:8.5px;font-weight:700;border-radius:3px;padding:2px 7px;background:#FEF3C7;color:#B45309;">Flagged</span>
+          <div class="detail-card" id="dc2">
+            <div style="padding:6px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E1E6EE;background:#F8F9FB;">
+              <span style="font-size:12px;">⚠️</span>
+              <span style="font-size:10px;font-weight:700;color:#1A2332;flex:1;">Redlines returned — 2 clauses outside playbook · confidence dropped 91% → 34%</span>
+              <span style="font-size:9px;font-family:monospace;color:#5B6B82;">10:47:21</span>
+              <span style="font-size:8.5px;font-weight:700;border-radius:3px;padding:2px 7px;background:#FEF3C7;color:#B45309;">Flagged</span>
+            </div>
+            <div style="padding:7px 14px;font-size:10px;color:#374151;line-height:1.6;background:#FAFBFD;">Agent halted all downstream automation. RAG lookup generated counter-proposals. Escalated to Legal Ops with full brief.</div>
           </div>
-          <div style="padding:7px 14px;font-size:10px;color:#374151;line-height:1.6;background:#FAFBFD;">Agent halted all downstream automation. RAG lookup generated counter-proposals. Escalated to Legal Ops with full brief.</div>
-        </div>
-        <div style="border:1px solid #E1E6EE;border-radius:8px;overflow:hidden;flex-shrink:0;">
-          <div style="padding:6px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E1E6EE;background:#F8F9FB;">
-            <span style="font-size:12px;">👩‍⚖️</span>
-            <span style="font-size:10px;font-weight:700;color:#1A2332;flex:1;">Lawyer accepted both counter-proposals · revised NDA sent · GlobalCorp signed</span>
-            <span style="font-size:9px;font-family:monospace;color:#5B6B82;">11:09–11:21</span>
-            <span style="font-size:8.5px;font-weight:700;border-radius:3px;padding:2px 7px;background:#EDE9FE;color:#7C3AED;">Human</span>
+          <div class="detail-card" id="dc3">
+            <div style="padding:6px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E1E6EE;background:#F8F9FB;">
+              <span style="font-size:12px;">👩‍⚖️</span>
+              <span style="font-size:10px;font-weight:700;color:#1A2332;flex:1;">Lawyer accepted both counter-proposals · revised NDA sent · GlobalCorp signed</span>
+              <span style="font-size:9px;font-family:monospace;color:#5B6B82;">11:09–11:21</span>
+              <span style="font-size:8.5px;font-weight:700;border-radius:3px;padding:2px 7px;background:#EDE9FE;color:#7C3AED;">Human</span>
+            </div>
+            <div style="padding:7px 14px;font-size:10px;color:#374151;line-height:1.6;background:#FAFBFD;">2-minute review. 0 manual drafting. Agent brief contained everything needed to decide.</div>
           </div>
-          <div style="padding:7px 14px;font-size:10px;color:#374151;line-height:1.6;background:#FAFBFD;">2-minute review. 0 manual drafting. Agent brief contained everything needed to decide.</div>
-        </div>
-        <div style="padding:10px 14px;background:linear-gradient(135deg,#EFF6FF,#EDE9FE);border:1px solid #C7D2FE;border-radius:8px;display:flex;align-items:center;gap:12px;flex-shrink:0;">
-          <div style="font-size:24px;">🧠</div>
-          <div style="flex:1;">
-            <div style="font-size:11px;font-weight:700;color:#3730A3;margin-bottom:2px;">Learning loop triggered — automatically</div>
-            <div style="font-size:10px;color:#4338CA;line-height:1.5;">Lawyer approval → labelled training example created. Confidence model recalibration queued. Same clause pattern will be flagged earlier next time.</div>
+          <div class="pulse" id="s4-pulse">
+            <div style="font-size:24px;">🧠</div>
+            <div style="flex:1;">
+              <div style="font-size:11px;font-weight:700;color:#3730A3;margin-bottom:2px;">Learning loop triggered — automatically</div>
+              <div style="font-size:10px;color:#4338CA;line-height:1.5;">Lawyer approval → labelled training example created. Confidence model recalibration queued. Same clause pattern will be flagged earlier next time.</div>
+            </div>
+            <div style="font-size:9px;font-weight:700;background:#C7D2FE;color:#3730A3;border-radius:4px;padding:3px 10px;white-space:nowrap;">Not in prod until regression passes</div>
           </div>
-          <div style="font-size:9px;font-weight:700;background:#C7D2FE;color:#3730A3;border-radius:4px;padding:3px 10px;white-space:nowrap;">Not in prod until regression passes</div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Shared controls -->
+  </div><!-- /scene-wrap -->
+
+  <!-- controls -->
   <div class="controls">
-    <button id="btn-back" class="btn btn-disabled" onclick="navigate(-1)">← Back</button>
-    <div id="scene-dots" style="display:flex;gap:8px;align-items:center;">
-      <div class="s-dot active" data-scene="1" onclick="goTo(1)" style="cursor:pointer;"></div>
-      <div class="s-dot" data-scene="2" onclick="goTo(2)" style="cursor:pointer;"></div>
-      <div class="s-dot" data-scene="3" onclick="goTo(3)" style="cursor:pointer;"></div>
-      <div class="s-dot" data-scene="4" onclick="goTo(4)" style="cursor:pointer;"></div>
+    <button class="btn" id="btn-back" onclick="navigate(-1)" disabled>← Back</button>
+    <div style="display:flex;gap:8px;align-items:center;" id="dots-row">
+      <div class="sdot active" onclick="goTo(0)"></div>
+      <div class="sdot" onclick="goTo(1)"></div>
+      <div class="sdot" onclick="goTo(2)"></div>
+      <div class="sdot" onclick="goTo(3)"></div>
     </div>
-    <button id="btn-next" class="btn btn-next" onclick="navigate(1)">Next Scene →</button>
-    <div id="scene-info" class="scene-info">Scene 1 of 4</div>
+    <button class="btn btn-next" id="btn-next" onclick="navigate(1)">Next Scene →</button>
+    <div class="scene-label" id="scene-label">Scene 1 of 4</div>
   </div>
 
-</div>
+</div><!-- /frame -->
 
 <script>
+// ─── state ───────────────────────────────────────────────────────────────────
+let current = 0;
 const TOTAL = 4;
-let current = 1;
+let timers = [];
 
-function goTo(n) {
-  document.getElementById('scene-' + current).classList.remove('active');
+function t(fn, ms){ const id = setTimeout(fn, ms); timers.push(id); return id; }
+function iv(fn, ms){ const id = setInterval(fn, ms); timers.push(id); return id; }
+function clearAll(){ timers.forEach(clearTimeout); timers.forEach(clearInterval); timers=[]; }
+
+// ─── navigation ──────────────────────────────────────────────────────────────
+const scenes = ['s1','s2','s3','s4'];
+
+function navigate(dir){ goTo(current + dir); }
+
+function goTo(n){
+  if(n < 0 || n >= TOTAL) return;
+  clearAll();
+  document.getElementById(scenes[current]).classList.remove('active');
   current = n;
-  document.getElementById('scene-' + current).classList.add('active');
-  update();
+  document.getElementById(scenes[current]).classList.add('active');
+  updateUI();
+  playScene(n);
 }
 
-function navigate(dir) {
-  const next = current + dir;
-  if (next < 1 || next > TOTAL) return;
-  goTo(next);
+function updateUI(){
+  document.getElementById('prog').style.width = ((current+1)/TOTAL*100)+'%';
+  document.getElementById('btn-back').disabled = current===0;
+  document.getElementById('btn-next').disabled = current===TOTAL-1;
+  document.getElementById('scene-label').textContent = 'Scene '+(current+1)+' of '+TOTAL;
+  document.querySelectorAll('.sdot').forEach((d,i)=>{
+    d.className = 'sdot'+(i===current?' active':i<current?' done':'');
+  });
 }
 
-function update() {
-  // progress bar
-  document.getElementById('progress-fill').style.width = (current / TOTAL * 100) + '%';
+// ─── scene animations ────────────────────────────────────────────────────────
+function playScene(n){
+  if(n===0) playS1();
+  if(n===1) playS2();
+  if(n===2) playS3();
+  if(n===3) playS4();
+}
 
-  // dots
-  const dots = document.querySelectorAll('[data-scene]');
-  dots.forEach(d => {
-    const s = parseInt(d.dataset.scene);
-    d.className = 's-dot' + (s < current ? ' done' : s === current ? ' active' : '');
+// SCENE 1
+function playS1(){
+  // reset
+  const erow = document.getElementById('s1-erow');
+  const detail = document.getElementById('s1-detail');
+  const body = document.getElementById('s1-body');
+  erow.classList.remove('show');
+  detail.classList.remove('show');
+  body.innerHTML = '';
+
+  const lines = [
+    'Hi legal team,',
+    '',
+    'We have a new prospect — <strong>GlobalCorp</strong> — and we\'re meeting them tomorrow. I need a standard NDA sent to their counsel today.',
+    '',
+    'Can you handle this?',
+    '',
+    'Thanks,',
+    'Alex'
+  ];
+
+  t(()=>{ erow.classList.add('show'); }, 400);
+  t(()=>{ detail.classList.add('show'); }, 1200);
+  t(()=>{
+    let i=0;
+    body.innerHTML='<span class="cursor"></span>';
+    const cursor = body.querySelector('.cursor');
+    const tick = iv(()=>{
+      if(i >= lines.length){ clearInterval(tick); cursor.remove(); return; }
+      const span = document.createElement('span');
+      span.innerHTML = (lines[i]==='' ? '<br>' : lines[i]+'<br>');
+      body.insertBefore(span, cursor);
+      i++;
+    }, 180);
+  }, 1600);
+}
+
+// SCENE 2
+const logData = [
+  {ts:'09:14:03', color:'#4ADE80', text:'✓  classify_matter()  →  nda:standard | counterparty: GlobalCorp'},
+  {ts:'09:14:04', color:'#4ADE80', text:'✓  conflicts_check(GlobalCorp)  →  clear (0 hits)'},
+  {ts:'09:14:05', color:'#4ADE80', text:'✓  kyc_verify(GlobalCorp)  →  passed'},
+  {ts:'09:14:06', color:'#7DD3FC', text:'✓  send_nda(template="standard_v4")  →  DocuSign link sent', gap:true},
+  {ts:'10:47:21', color:'#FBBF24', text:'⚠  redlines_received()  →  2 clauses OUTSIDE playbook', gap:true},
+  {ts:'10:47:21', color:'#FBBF24', text:'⚠  term_clause   10 yr  vs playbook 3 yr'},
+  {ts:'10:47:21', color:'#FBBF24', text:'⚠  ip_carveout   broad exclusion  vs scoped exclusion'},
+  {ts:'10:47:22', color:'#F87171', text:'✗  recalculate_confidence()  →  91% → 34%  GATE TRIPPED'},
+];
+
+function playS2(){
+  const numEl = document.getElementById('conf-num');
+  const barEl = document.getElementById('conf-bar');
+  const subEl = document.getElementById('conf-sub');
+  const logsEl = document.getElementById('logs');
+  const alertEl = document.getElementById('s2-alert');
+  numEl.style.color='#4ADE80'; barEl.style.background='#4ADE80';
+  numEl.textContent='0%'; barEl.style.width='0%'; subEl.textContent='';
+  logsEl.innerHTML=''; alertEl.classList.remove('show');
+
+  // count up to 91
+  let v=0;
+  const up = iv(()=>{
+    v = Math.min(v+3, 91);
+    numEl.textContent=v+'%';
+    barEl.style.width=v+'%';
+    if(v>=91) clearInterval(up);
+  }, 18);
+
+  // logs
+  logData.forEach((log,i)=>{
+    t(()=>{
+      const d = document.createElement('div');
+      d.className='log-line';
+      if(log.gap) d.style.marginTop='10px';
+      d.innerHTML=`<span style="color:rgba(255,255,255,.25);">${log.ts}  </span><span style="color:${log.color};">${log.text}</span>`;
+      logsEl.appendChild(d);
+      requestAnimationFrame(()=> requestAnimationFrame(()=> d.classList.add('show')));
+    }, 700 + i*650);
   });
 
-  // buttons
-  document.getElementById('btn-back').className = 'btn' + (current === 1 ? ' btn-disabled' : '');
-  document.getElementById('btn-next').className = 'btn btn-next' + (current === TOTAL ? ' btn-disabled' : '');
+  // drop confidence
+  const dropAt = 700 + 7*650 + 300;
+  t(()=>{
+    let v2=91;
+    const dn = iv(()=>{
+      v2 = Math.max(v2-2, 34);
+      numEl.textContent=v2+'%';
+      barEl.style.width=v2+'%';
+      if(v2<=50){ numEl.style.color='#F87171'; barEl.style.background='#F87171'; }
+      if(v2<=34) clearInterval(dn);
+    }, 40);
+    subEl.textContent='↓ dropped from 91% when redlines arrived';
+  }, dropAt);
 
-  // scene info
-  document.getElementById('scene-info').textContent = 'Scene ' + current + ' of ' + TOTAL;
+  t(()=> alertEl.classList.add('show'), dropAt + 1600);
 }
 
-// keyboard navigation
-document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
-  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   navigate(-1);
+// SCENE 3
+let clauseDone = [false,false];
+
+function playS3(){
+  clauseDone=[false,false];
+  document.getElementById('clause-panel').classList.remove('open');
+  ['tr1','tr2','tr3'].forEach(id=>{ document.getElementById(id).classList.remove('show'); });
+  document.getElementById('s3-why').classList.remove('show');
+  document.getElementById('s3-hint').classList.remove('show');
+
+  t(()=> document.getElementById('tr1').classList.add('show'), 300);
+  t(()=> document.getElementById('tr2').classList.add('show'), 500);
+  t(()=> document.getElementById('tr3').classList.add('show'), 700);
+  t(()=> document.getElementById('s3-why').classList.add('show'), 1200);
+  t(()=> document.getElementById('s3-hint').classList.add('show'), 1600);
+}
+
+function openClauses(){
+  document.getElementById('clause-panel').classList.add('open');
+  updatePendingBadge();
+}
+
+function closeClauses(){
+  document.getElementById('clause-panel').classList.remove('open');
+}
+
+function acceptClause(n){
+  clauseDone[n-1]=true;
+  const card = document.getElementById('cc'+n);
+  const actions = document.getElementById('cc'+n+'-actions');
+  card.style.borderColor='#16A34A';
+  actions.innerHTML='<div style="padding:8px 12px;background:#DCFCE7;border-top:1px solid #BBF7D0;font-size:11px;font-weight:700;color:#16A34A;">✓ Counter-position accepted — response queued for GlobalCorp</div>';
+  updatePendingBadge();
+}
+
+function updatePendingBadge(){
+  const done = clauseDone.filter(Boolean).length;
+  const el = document.getElementById('pending-badge');
+  if(done===2){ el.style.background='#DCFCE7'; el.style.color='#16A34A'; el.textContent='✓ All reviewed'; }
+  else if(done===1){ el.textContent='1 item pending'; }
+  else{ el.textContent='2 items pending'; }
+}
+
+// SCENE 4
+const tlNodes = [
+  {icon:'📧', label:'Email\nreceived',   time:'09:14:03', color:'#00897B', bg:'#E6F6F4'},
+  {icon:'🔍', label:'Classified\n+ verified', time:'09:14:05', color:'#00897B', bg:'#E6F6F4'},
+  {icon:'📤', label:'NDA sent\nto counsel',   time:'09:14:06', color:'#00897B', bg:'#E6F6F4'},
+  {icon:'⚠️', label:'Redlines\nflagged',      time:'10:47:21', color:'#D97706', bg:'#FEF3C7'},
+  {icon:'👩‍⚖️', label:'Legal Ops\nreview',   time:'11:09:44', color:'#7C3AED', bg:'#EDE9FE'},
+  {icon:'✅', label:'NDA\nsigned',            time:'11:21:00', color:'#16A34A', bg:'#DCFCE7'},
+  {icon:'🧠', label:'Training\nsignal',       time:'11:21:01', color:'#2563EB', bg:'#DBEAFE'},
+];
+
+function buildTimeline(){
+  const tl = document.getElementById('tl');
+  tl.innerHTML='';
+  tlNodes.forEach((n,i)=>{
+    const node = document.createElement('div');
+    node.className='tl-node';
+    node.id='tln'+i;
+    node.innerHTML=`
+      <div class="circle" id="tlc${i}" style="font-size:14px;">${n.icon}</div>
+      <div style="font-size:9px;font-weight:700;color:#8E9CB3;margin-top:6px;text-align:center;line-height:1.3;white-space:pre-line;" id="tll${i}">${n.label}</div>
+      <div style="font-size:8.5px;color:#8E9CB3;font-family:monospace;margin-top:2px;">${n.time}</div>`;
+    tl.appendChild(node);
+    if(i < tlNodes.length-1){
+      const seg = document.createElement('div');
+      seg.className='tl-seg'; seg.id='tls'+i;
+      tl.appendChild(seg);
+    }
+  });
+}
+
+function playS4(){
+  buildTimeline();
+  ['dc1','dc2','dc3'].forEach(id=> document.getElementById(id).classList.remove('show'));
+  document.getElementById('s4-pulse').classList.remove('show');
+  document.getElementById('resolved-badge').style.opacity='0';
+
+  tlNodes.forEach((n,i)=>{
+    t(()=>{
+      const c = document.getElementById('tlc'+i);
+      c.style.borderColor=n.color; c.style.background=n.bg; c.style.transform='scale(1.08)';
+      document.getElementById('tll'+i).style.color='#374151';
+      if(i>0){ document.getElementById('tls'+(i-1)).style.background=n.color; }
+    }, 400 + i*500);
+  });
+
+  t(()=> document.getElementById('dc1').classList.add('show'), 800);
+  t(()=> document.getElementById('dc2').classList.add('show'), 1800);
+  t(()=> document.getElementById('dc3').classList.add('show'), 2800);
+  t(()=> document.getElementById('s4-pulse').classList.add('show'), 3600);
+  t(()=> document.getElementById('resolved-badge').style.opacity='1', 3400);
+}
+
+// ─── keyboard nav ─────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') navigate(1);
+  if(e.key==='ArrowLeft' ||e.key==='ArrowUp')   navigate(-1);
 });
+
+// ─── boot ─────────────────────────────────────────────────────────────────────
+updateUI();
+playS1();
 </script>
 </body>
 </html>
